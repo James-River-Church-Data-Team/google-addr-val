@@ -1,24 +1,24 @@
 {
 	"compilerOptions": {
-		"target": "esnext",
-		"module": "nodenext",
+		"module": "NodeNext",
+		"moduleResolution": "NodeNext",
+		"target": "ESNext",
 		"lib": [
 			"ESNext",
 		],
 		"outDir": "./dist",
-		"rootDir": "./",
-		"strict": true,
+		"rootDir": "./src",
 		"esModuleInterop": true,
 		"skipLibCheck": true,
-		"forceConsistentCasingInFileNames": true,
 		"resolveJsonModule": true,
 		"declaration": true,
 		"declarationMap": true,
 		"sourceMap": true,
-		"moduleResolution": "nodenext",
+		"strict": true,
+		"forceConsistentCasingInFileNames": true,
 	},
 	"include": [
-		"server/*.ts",
+		"src/*.ts",
 	],
 	"exclude": [
 		"node_modules",
