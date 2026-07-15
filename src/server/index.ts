@@ -42,13 +42,13 @@ interface AddressQuery {
 	country?: string;
 }
 
-function cap(arr: any[], now: Date): void {
+function cap(arr: Date[], now: Date): void {
 	// Remove hits older than one hour
 	while (
-		mapsHits.length > 0 &&
-		now.getTime() - mapsHits[0].getTime() > MINUTE * 60
+		arr.length > 0 &&
+		now.getTime() - arr[0].getTime() > MINUTE * 60
 	) {
-		mapsHits.shift();
+		arr.shift();
 	}
 }
 
