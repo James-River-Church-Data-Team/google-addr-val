@@ -1,0 +1,2372 @@
+
+<!DOCTYPE html>
+<html lang="en" class="label-13 ">
+ <head>
+ <meta charset="utf-8">
+ <meta http-equiv="X-UA-Compatible" content="IE=edge">
+ <meta name="referrer" content="strict-origin-when-cross-origin">
+ <link rel="shortcut icon"
+ href="https://jamesriver.fellowshiponego.com/media/labels/13/images/favicon.png"
+ type="image/png" />
+ <meta name="viewport"
+ content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=0">
+
+ <title>Mario Mario | FellowshipOne Go</title>
+
+ 
+  
+ <!-- Load in our fonts on every page -->
+ <link rel="stylesheet" href="https://jamesriver.fellowshiponego.com/css/fonts.css?1784036254" />
+
+ <!-- Load in our utilities on every page -->
+ <link rel="stylesheet" href="https://jamesriver.fellowshiponego.com/css/utilities.css?1784036254" />
+
+ <!-- Latest compiled and minified CSS -->
+ <link rel="stylesheet" href="https://jamesriver.fellowshiponego.com/media/components/bootstrap/3.3.6/css/bootstrap.min.css">
+
+ <!-- Optional theme -->
+ <link rel="stylesheet" href="https://jamesriver.fellowshiponego.com/media/components/bootstrap/3.3.6/css/bootstrap-theme.min.css">
+
+ 
+ <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+ <script src="https://jamesriver.fellowshiponego.com/media/components/jquery/1.12.2/jquery.min.js"></script>
+
+ <!-- JQuery UI has to be called before bootstrap 3.1 since both have function called tooltip and bootstrap is the correct one -->
+ <script src="https://jamesriver.fellowshiponego.com/media/components/jquery-ui/1.12.1/jquery-ui.min.js"></script>
+
+ 
+ <link href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" rel="stylesheet" />
+
+
+<link rel="stylesheet" type="text/css" href="https://jamesriver.fellowshiponego.com/media/css/jquery-ui-1.12.1.min.css" />
+<link rel="stylesheet" type="text/css" href="https://jamesriver.fellowshiponego.com/media/css/tipsy.css" />
+<link rel="stylesheet" type="text/css" href="https://jamesriver.fellowshiponego.com/media/css/boxy.css" />
+<link rel="stylesheet" type="text/css" href="https://jamesriver.fellowshiponego.com/media/css/bootstrap-sortable.css" />
+<link rel="stylesheet" type="text/css" href="https://jamesriver.fellowshiponego.com/media/css/jquery.autocomplete.css" />
+<link rel="stylesheet" type="text/css" href="https://jamesriver.fellowshiponego.com/media/css/chosen.min.css" />
+<link rel="stylesheet" type="text/css" href="https://jamesriver.fellowshiponego.com/media/css/bootstrap_overrides.css?1784036254.css" />
+<link rel="stylesheet" type="text/css" href="https://jamesriver.fellowshiponego.com/css/fontawesome.css?1784036254.css" />
+<link rel="stylesheet" type="text/css" href="https://jamesriver.fellowshiponego.com/media/css/schedules.css?1784036254.css" />
+<link rel="stylesheet" type="text/css" href="https://jamesriver.fellowshiponego.com/css/main.css?1784036254.css" />
+<link rel="stylesheet" type="text/css" href="https://jamesriver.fellowshiponego.com/media/css/individual-layout.css?1784036254.css" />
+<link rel="stylesheet" type="text/css" href="https://jamesriver.fellowshiponego.com/media/css/bootstrap-slider.min.css?1784036254.css" />
+<link rel="stylesheet" type="text/css" href="https://jamesriver.fellowshiponego.com/media/css/modals/editProfileVisibility.css?1784036254.css" />
+<link rel="stylesheet" type="text/css" href="https://jamesriver.fellowshiponego.com/media/css/members.css?1784036254.css" />
+
+
+
+ <link rel="stylesheet" type="text/css" href="https://jamesriver.fellowshiponego.com/css/frame.css?1784036254">
+
+ <style id="church_branding">
+ 
+ 
+  .mobileTopSearchHolderShow, html body.login, body.child-check-in-kiosk, header.global, .mobileSideNav > .user-initials-holder, .eventBoxyHolder h2, .eventBoxyTitle, .boxy-wrapper .title-bar, .logo-holder {
+ background-image:none;
+ background-color: #00a3e0 !important;
+ }
+
+  #navbar {
+ background-color:  #00a3e0 !important;
+ }
+  .main-menu a.active, .top-header-icons {
+ color: #00a3e0
+ }
+ .label-1 body, .label-7 body, .label-13 body {
+ background:none;
+ }
+ header.global a, header.global i {
+ text-shadow:none;
+ }
+ .brandColor {
+ color: #00a3e0 !important;
+ }
+ .sub-item-highlight , .sub-side-links .sub-item-highlight:hover, .mobile-full-top-user {
+ background-color: #00a3e0 !important;
+ }
+ 
+ 
+ 
+  	
+ </style>
+
+<script type="text/javascript" src="https://jamesriver.fellowshiponego.com/media/js/jquery.boxy.js"></script>
+<script type="text/javascript" src="https://jamesriver.fellowshiponego.com/media/js/jquery.flot.js"></script>
+<script type="text/javascript" src="https://jamesriver.fellowshiponego.com/media/js/jquery.resizecrop-1.0.3.js"></script>
+<script type="text/javascript" src="https://jamesriver.fellowshiponego.com/media/js/chosen.jquery.js"></script>
+<script type="text/javascript" src="https://jamesriver.fellowshiponego.com/media/js/jquery.jeditable.js"></script>
+<script type="text/javascript" src="https://jamesriver.fellowshiponego.com/media/js/jquery.form.js"></script>
+<script type="text/javascript" src="https://jamesriver.fellowshiponego.com/media/js/jquery.Jcrop.min.js"></script>
+
+ <!-- New nav/menu styling -->
+ <link rel="stylesheet" href="https://jamesriver.fellowshiponego.com/media/css/pageNewUI.css?1784036254">
+ <link rel="stylesheet" href="https://jamesriver.fellowshiponego.com/css/tailwind.css?1784036254" />
+ <link rel="stylesheet" type="text/css" href="https://jamesriver.fellowshiponego.com/media/labels/13/label.css?1784036254.css" />
+
+ <script defer>
+    document.addEventListener("DOMContentLoaded", () => {
+        let s = document.createElement("script");
+        s.src = "../common.js";
+        document.head.appendChild(s);
+        
+        s = document.createElement("script");
+        s.src = "../view.js";
+        document.head.appendChild(s);
+    });
+ </script>
+ 
+  
+ </head>
+ <body  style="overflow-y: auto">
+ 
+        
+ 
+
+ <style id="church_branding">
+        .mobileTopSearchHolderShow, #navbar, html body.login, body.child-check-in-kiosk, header.global, .mobileSideNav > .user-initials-holder, .eventBoxyHolder h2, .eventBoxyTitle, .boxy-wrapper .title-bar, .logo-holder {background-image:none; background-color:#00a3e0 !important; } .main-menu a.active, .top-header-icons { color: #00a3e0 } .label-1 body, .label-7 body, .label-13 body { background:none; }
+				header.global a, header.global i { text-shadow:none;} .brandColor {color:#00a3e0 !important;} .sub-item-highlight , .sub-side-links .sub-item-highlight:hover, .mobile-full-top-user {background-color:#00a3e0 !important;}    </style>
+
+
+<header class="calendar-header withoutHeaderLink"
+ style="background-color: #00a3e0"
+>
+ 
+  <div class="nine-dot-holder">
+ 
+        <a id="mb-waffle" class="top-nav-waffle dd-btn" data-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsYWJlbElkIjoiMjU1NDAiLCJwbGF0Zm9ybUlkIjoiMSIsImVtYWlsIjoibmF0ZS5rZWFuQGphbWVzcml2ZXIuY2h1cmNoIiwib3JnTmFtZSI6IkphbWVzIFJpdmVyIENodXJjaCIsImxhc3RuYW1lIjoiS2VhbiIsImZpcnN0bmFtZSI6Ik5hdGhhbmllbCIsImJyYW5kIjoiRmVsbG93c2hpcE9uZSIsImp0aSI6IjE3YjM2YTExLWY4NGQtNDRmZS05NTU5LWJmZmNiMDYwYmVmMyIsImV4cCI6MTc4NDE0NDE3NX0.F3Bb-9PLfn_tSosGsUqSz1etm4F2kDQRhxXyb6qAsZA" data-isadmin="false" data-domain="https://www.mbnavigator.app">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path d="M16 16h4v4h-4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zm-12 6h4v4h-4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zm-12 6h4v4h-4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z" opacity=".8" /></svg>
+        </a>
+
+</div>
+ 
+ <div class="profile-icon-holder" style="position: relative; top: 1px; right: 0;font-size: 14px">
+ <div class="profile-icon-click-handler profile-icon"
+ data-username="Nathaniel Kean"
+ >
+  NK
+  </div>
+  <div class="profile-icon-click-target mark-temp">
+ <div class="calendar-profile-menu-arrow"></div>
+ <div class="profile-dropdown-menu">
+ <a class="profile-menu-item" href="/members/view/56297281">View Profile</a>
+  <a class="profile-menu-item" href="/user/logout">Logout</a>
+ </div>
+ </div>
+</div>
+ <div class="calendar-header-icons">
+ <div class="menu-row">
+ <div class="desktop-hide
+ mobile-hide
+ mobile-side-menu-click-handler
+ mobile-menu-icon">
+ <i class="far fa-ellipsis-v
+ mobile-menu-icon
+ mobile-menu-icon-click-target"></i>
+ </div>
+ <div class="desktop-icons mobile-hide">
+   <div class="header-icon support">
+ <a
+    data-lid="45"
+ data-domain="documentation.fellowshiponego.com"
+ title="Support"
+ href="https://chmshelpdesk.com"
+ class="reportBug icon-drop "
+  target="_blank"
+  >
+ <i class="fas fa-question-circle"
+ data-toggle="tooltip"
+ data-placement="bottom"
+ title="Help"></i>
+ </a>
+</div>
+  <div class="header-icon settings">
+ <i class="sub-menu-icon-click-handler fas fa-cog"
+ data-toggle="tooltip"
+ data-placement="bottom"
+ data-qa="settings-menu"
+ title="Settings">
+ </i>
+ <div class="sub-menu-icon-click-target">
+ <div class="sub-menu-arrow"></div>
+ <div class="sub-menu-dropdown-menu">
+  <a class="sub-menu-item"
+ 
+ href="/log">System Log</a>
+  </div>
+ </div>
+</div>
+  <div class="header-icon notifications">
+  <div class="notification-count-holder">
+ <div class="notification-count">2</div>
+ </div>
+ 
+ <a href="/log/messages">
+
+ <i class="fas fa-bell"
+ data-toggle="tooltip"
+ data-placement="bottom"
+ title="Notifications">
+ </i>
+
+ 
+ </a>
+</div>
+   </div>
+ </div>
+</div>
+  <div class="top-search-holder">
+ <div class="searchIcon" id="headerSearchIcon"></div>
+ <input type="search" id="top-nav-search" class="ui-autocomplete-input" autocomplete="off" placeholder="Search for a person by name" />
+ <div class="mobile-search-cancel iconCancel"></div>
+
+ <button id="mobile-search-cancel" type="button" >Cancel</button>
+ </div>
+
+ 
+ <div class="top-advanced-link mobile-hide">
+ <a href="/members#advanced" id="advanced-link">
+ <i class="fas fa-filter"></i>
+ </a>
+ </div>
+
+ 
+ <!-- this will part our header with search on the left with the logo and others on the right -->
+<div style="flex-grow: 1; order: 6"></div>
+
+    <div class="calendar-logo mobile-hide">
+ <a href="/"
+ class="header-logo-a-style"
+ >
+ <img src="https://jamesriver.fellowshiponego.com/media/logos/1636647708JRClogo-Black.png" />
+ </a>
+ </div>
+   <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+ <span class="sr-only">Toggle navigation</span>
+ <span class="icon-bar"></span>
+ <span class="icon-bar"></span>
+ <span class="icon-bar"></span>
+</button>
+ </header>
+
+<div class="side-box-holder">
+  <div class="linkTypes individuals" id="main-collapsed-individuals">
+ <a class="side-box-nav-sub-itm-holder" href="/members">
+ <div class="sub-box-item-people">Individuals</div>
+ </a>
+ <div class="collapsable-sub-item-holder">
+  </div>
+ </div>
+  <div class="linkTypes groups" id="main-collapsed-groups">
+ <a class="side-box-nav-sub-itm-holder" href="/groups">
+ <div class="sub-box-item-people">Groups</div>
+ </a>
+ <div class="collapsable-sub-item-holder">
+  <div class="collapse-box-items sub-side-links sub-link-listGroups unity-color"
+ data-active="false"
+ >
+ <a href="/groups"></a>
+ List
+ <div class="sub-item-highlight"></div>
+ </div>
+  <div class="collapse-box-items sub-side-links sub-link-aggregatesGroups unity-color"
+ data-active="false"
+ >
+ <a href="/groups/aggregates"></a>
+ Aggregates
+ <div class="sub-item-highlight"></div>
+ </div>
+  <div class="collapse-box-items sub-side-links sub-link-groupView unity-color"
+ data-active="false"
+ >
+ <a href="/groupviews"></a>
+ Views
+ <div class="sub-item-highlight"></div>
+ </div>
+  </div>
+ </div>
+  <div class="linkTypes massContact" id="main-collapsed-massContact">
+ <a class="side-box-nav-sub-itm-holder" href="/massContact">
+ <div class="sub-box-item-people">Mass Contact</div>
+ </a>
+ <div class="collapsable-sub-item-holder">
+  </div>
+ </div>
+  <div class="linkTypes interactions" id="main-collapsed-interactions">
+ <a class="side-box-nav-sub-itm-holder" href="/interactions">
+ <div class="sub-box-item-people">Interactions</div>
+ </a>
+ <div class="collapsable-sub-item-holder">
+  <div class="collapse-box-items sub-side-links sub-link-myOutstanding unity-color"
+ data-active="false"
+ >
+ <a href="/interactions"></a>
+ My Outstanding
+ <div class="sub-item-highlight"></div>
+ </div>
+  <div class="collapse-box-items sub-side-links sub-link-outstanding unity-color"
+ data-active="false"
+ >
+ <a href="/interactions/outstanding"></a>
+ Outstanding
+ <div class="sub-item-highlight"></div>
+ </div>
+  <div class="collapse-box-items sub-side-links sub-link-completed unity-color"
+ data-active="false"
+ >
+ <a href="/interactions/completed"></a>
+ Completed
+ <div class="sub-item-highlight"></div>
+ </div>
+  <div class="collapse-box-items sub-side-links sub-link-assign unity-color"
+ data-active="false"
+ >
+ <a href="/interactions/assign"></a>
+ Assign
+ <div class="sub-item-highlight"></div>
+ </div>
+  <div class="collapse-box-items sub-side-links sub-link-log unity-color"
+ data-active="false"
+ >
+ <a href="/interactions/log"></a>
+ Log
+ <div class="sub-item-highlight"></div>
+ </div>
+  </div>
+ </div>
+  <div class="linkTypes giving" id="main-collapsed-giving">
+ <a class="side-box-nav-sub-itm-holder" href="/utilities/input_giving">
+ <div class="sub-box-item-people">Giving</div>
+ </a>
+ <div class="collapsable-sub-item-holder">
+  <div class="collapse-box-items sub-side-links sub-link-inputGiving unity-color"
+ data-active="false"
+ >
+ <a href="/utilities/input_giving"></a>
+ Input
+ <div class="sub-item-highlight"></div>
+ </div>
+  <div class="collapse-box-items sub-side-links sub-link-import unity-color"
+ data-active="false"
+ >
+ <a href="/utilities/import_giving"></a>
+ Import
+ <div class="sub-item-highlight"></div>
+ </div>
+  </div>
+ </div>
+  <div class="linkTypes attendance" id="main-collapsed-attendance">
+ <a class="side-box-nav-sub-itm-holder" href="/attendance/recent">
+ <div class="sub-box-item-people">Attendance</div>
+ </a>
+ <div class="collapsable-sub-item-holder">
+  <div class="collapse-box-items sub-side-links sub-link-attendanceInput unity-color"
+ data-active="false"
+ >
+ <a href="/attendance/recent"></a>
+ Input
+ <div class="sub-item-highlight"></div>
+ </div>
+  <div class="collapse-box-items sub-side-links sub-link-checkIn unity-color"
+ data-active="false"
+ >
+ <a href="/utilities/child_checkin"></a>
+ Check-in
+ <div class="sub-item-highlight"></div>
+ </div>
+  </div>
+ </div>
+  <div class="linkTypes theReports" id="main-collapsed-theReports">
+ <a class="side-box-nav-sub-itm-holder" href="/reports/myreports">
+ <div class="sub-box-item-people">Reports</div>
+ </a>
+ <div class="collapsable-sub-item-holder">
+  <div class="collapse-box-items sub-side-links sub-link- unity-color"
+ data-active="false"
+ >
+ <a href="/reports/myreports"></a>
+ My Reports
+ <div class="sub-item-highlight"></div>
+ </div>
+  <div class="collapse-box-items sub-side-links sub-link-overView unity-color"
+ data-active="false"
+ >
+ <a href="/reports"></a>
+ Overview
+ <div class="sub-item-highlight"></div>
+ </div>
+  <div class="collapse-box-items sub-side-links sub-link-theGivingReports unity-color"
+ data-active="false"
+ >
+ <a href="/reports/giving"></a>
+ Giving
+ <div class="sub-item-highlight"></div>
+ </div>
+  <div class="collapse-box-items sub-side-links sub-link-theAttendanceReports unity-color"
+ data-active="false"
+ >
+ <a href="/reports/attendance/sessions"></a>
+ Attendance
+ <div class="sub-item-highlight"></div>
+ </div>
+  <div class="collapse-box-items sub-side-links sub-link-memberReports unity-color"
+ data-active="false"
+ >
+ <a href="/reports/membership"></a>
+ Individuals
+ <div class="sub-item-highlight"></div>
+ </div>
+  </div>
+ </div>
+  <div class="linkTypes theSchedules" id="main-collapsed-theSchedules">
+ <a class="side-box-nav-sub-itm-holder" href="/schedules/my">
+ <div class="sub-box-item-people">Schedules</div>
+ </a>
+ <div class="collapsable-sub-item-holder">
+  <div class="collapse-box-items sub-side-links sub-link-overView unity-color"
+ data-active="false"
+ >
+ <a href="/schedules/my"></a>
+ My Schedule
+ <div class="sub-item-highlight"></div>
+ </div>
+  <div class="collapse-box-items sub-side-links sub-link-overView unity-color"
+ data-active="false"
+ >
+ <a href="/schedules"></a>
+ Schedules List
+ <div class="sub-item-highlight"></div>
+ </div>
+  </div>
+ </div>
+  <div class="linkTypes theWorkflows" id="main-collapsed-theWorkflows">
+ <a class="side-box-nav-sub-itm-holder" href="/workflows">
+ <div class="sub-box-item-people">Workflows</div>
+ </a>
+ <div class="collapsable-sub-item-holder">
+  </div>
+ </div>
+  <div class="linkTypes theDashboard" id="main-collapsed-theDashboard">
+ <a class="side-box-nav-sub-itm-holder" href="/dashboard">
+ <div class="sub-box-item-people">Dashboard</div>
+ </a>
+ <div class="collapsable-sub-item-holder">
+  </div>
+ </div>
+  <div class="linkTypes theForms" id="main-collapsed-theForms">
+ <a class="side-box-nav-sub-itm-holder" href="/forms">
+ <div class="sub-box-item-people">Forms</div>
+ </a>
+ <div class="collapsable-sub-item-holder">
+  </div>
+ </div>
+ </div>
+<div class="sideNavOverlay"></div>
+<div class="side-nav-holder" style="width: 250px">
+ <div class="side-nav-mobile">
+     
+  <div
+ class="side-nav-sub-itm-holder"
+ id="main-side-item-individuals"
+ data-linkType="individuals"
+ data-lowerSecShowing="false">
+
+  
+ <a
+ style="display:block"
+ href="/members">
+
+ <div class="fas fa-user sideIcons"></div>
+ </a>
+ <a
+ style="display:block"
+ href="/members">
+
+ <div
+ class="sub-item"
+ data-link="/members"
+ style="">
+
+ Individuals
+ </div>
+ </a>
+ <div
+ class="rightCheveronIcon"
+ data-toggle="collapse"
+ href="#open-side-menu-individuals"
+ data-hasCollapsible="true"
+ style=" "></div>
+ </div>
+
+ <div
+ id="open-side-menu-individuals"
+ data-general-section="1"
+ class=" collapsable-sub-item-holder collapse ">
+
+  </div>
+   
+        <div
+ class="side-nav-sub-itm-holder"
+ id="main-side-item-groups"
+ data-linkType="groups"
+ data-lowerSecShowing="false">
+
+  
+ <a
+ style="display:block"
+ href="/groups">
+
+ <div class="fas fa-user-friends sideIcons"></div>
+ </a>
+ <a
+ style="display:block"
+ href="/groups">
+
+ <div
+ class="sub-item"
+ data-link="/groups"
+ style="">
+
+ Groups
+ </div>
+ </a>
+ <div
+ class="rightCheveronIcon"
+ data-toggle="collapse"
+ href="#open-side-menu-groups"
+ data-hasCollapsible="true"
+ style=" "></div>
+ </div>
+
+ <div
+ id="open-side-menu-groups"
+ data-general-section=""
+ class=" collapsable-sub-item-holder collapse ">
+
+  <div class="collapse-items sub-side-links sub-link-listGroups"
+ data-active="false">
+ <a href="/groups">List</a>
+ </div>
+  <div class="collapse-items sub-side-links sub-link-aggregatesGroups"
+ data-active="false">
+ <a href="/groups/aggregates">Aggregates</a>
+ </div>
+  <div class="collapse-items sub-side-links sub-link-groupView"
+ data-active="false">
+ <a href="/groupviews">Views</a>
+ </div>
+  </div>
+   
+  <div
+ class="side-nav-sub-itm-holder"
+ id="main-side-item-massContact"
+ data-linkType="massContact"
+ data-lowerSecShowing="false">
+
+  
+ <a
+ style="display:block"
+ href="/massContact">
+
+ <div class="fas fa-envelope sideIcons"></div>
+ </a>
+ <a
+ style="display:block"
+ href="/massContact">
+
+ <div
+ class="sub-item"
+ data-link="/massContact"
+ style="">
+
+ Mass Contact
+ </div>
+ </a>
+ <div
+ class="rightCheveronIcon"
+ data-toggle="collapse"
+ href="#open-side-menu-massContact"
+ data-hasCollapsible="true"
+ style=" "></div>
+ </div>
+
+ <div
+ id="open-side-menu-massContact"
+ data-general-section=""
+ class=" collapsable-sub-item-holder collapse ">
+
+  </div>
+   
+            <div
+ class="side-nav-sub-itm-holder"
+ id="main-side-item-interactions"
+ data-linkType="interactions"
+ data-lowerSecShowing="false">
+
+  
+ <a
+ style="display:block"
+ href="/interactions">
+
+ <div class="fas fa-comments-alt sideIcons"></div>
+ </a>
+ <a
+ style="display:block"
+ href="/interactions">
+
+ <div
+ class="sub-item"
+ data-link="/interactions"
+ style="">
+
+ Interactions
+ </div>
+ </a>
+ <div
+ class="rightCheveronIcon"
+ data-toggle="collapse"
+ href="#open-side-menu-interactions"
+ data-hasCollapsible="true"
+ style=" "></div>
+ </div>
+
+ <div
+ id="open-side-menu-interactions"
+ data-general-section=""
+ class=" collapsable-sub-item-holder collapse ">
+
+  <div class="collapse-items sub-side-links sub-link-myOutstanding"
+ data-active="false">
+ <a href="/interactions">My Outstanding</a>
+ </div>
+  <div class="collapse-items sub-side-links sub-link-outstanding"
+ data-active="false">
+ <a href="/interactions/outstanding">Outstanding</a>
+ </div>
+  <div class="collapse-items sub-side-links sub-link-completed"
+ data-active="false">
+ <a href="/interactions/completed">Completed</a>
+ </div>
+  <div class="collapse-items sub-side-links sub-link-assign"
+ data-active="false">
+ <a href="/interactions/assign">Assign</a>
+ </div>
+  <div class="collapse-items sub-side-links sub-link-log"
+ data-active="false">
+ <a href="/interactions/log">Log</a>
+ </div>
+  </div>
+   
+      <div
+ class="side-nav-sub-itm-holder"
+ id="main-side-item-giving"
+ data-linkType="giving"
+ data-lowerSecShowing="false">
+
+  
+ <a
+ style="display:block"
+ href="/utilities/input_giving">
+
+ <div class="fas fa-heart sideIcons"></div>
+ </a>
+ <a
+ style="display:block"
+ href="/utilities/input_giving">
+
+ <div
+ class="sub-item"
+ data-link="/utilities/input_giving"
+ style="">
+
+ Giving
+ </div>
+ </a>
+ <div
+ class="rightCheveronIcon"
+ data-toggle="collapse"
+ href="#open-side-menu-giving"
+ data-hasCollapsible="true"
+ style=" "></div>
+ </div>
+
+ <div
+ id="open-side-menu-giving"
+ data-general-section=""
+ class=" collapsable-sub-item-holder collapse ">
+
+  <div class="collapse-items sub-side-links sub-link-inputGiving"
+ data-active="false">
+ <a href="/utilities/input_giving">Input</a>
+ </div>
+  <div class="collapse-items sub-side-links sub-link-import"
+ data-active="false">
+ <a href="/utilities/import_giving">Import</a>
+ </div>
+  </div>
+   
+      <div
+ class="side-nav-sub-itm-holder"
+ id="main-side-item-attendance"
+ data-linkType="attendance"
+ data-lowerSecShowing="false">
+
+  
+ <a
+ style="display:block"
+ href="/attendance/recent">
+
+ <div class="fas fa-check-circle sideIcons"></div>
+ </a>
+ <a
+ style="display:block"
+ href="/attendance/recent">
+
+ <div
+ class="sub-item"
+ data-link="/attendance/recent"
+ style="">
+
+ Attendance
+ </div>
+ </a>
+ <div
+ class="rightCheveronIcon"
+ data-toggle="collapse"
+ href="#open-side-menu-attendance"
+ data-hasCollapsible="true"
+ style=" "></div>
+ </div>
+
+ <div
+ id="open-side-menu-attendance"
+ data-general-section=""
+ class=" collapsable-sub-item-holder collapse ">
+
+  <div class="collapse-items sub-side-links sub-link-attendanceInput"
+ data-active="false">
+ <a href="/attendance/recent">Input</a>
+ </div>
+  <div class="collapse-items sub-side-links sub-link-checkIn"
+ data-active="false">
+ <a href="/utilities/child_checkin">Check-in</a>
+ </div>
+  </div>
+   
+            <div
+ class="side-nav-sub-itm-holder"
+ id="main-side-item-theReports"
+ data-linkType="theReports"
+ data-lowerSecShowing="false">
+
+  
+ <a
+ style="display:block"
+ href="/reports/myreports">
+
+ <div class="fas fa-chart-line sideIcons"></div>
+ </a>
+ <a
+ style="display:block"
+ href="/reports/myreports">
+
+ <div
+ class="sub-item"
+ data-link="/reports/myreports"
+ style="">
+
+ Reports
+ </div>
+ </a>
+ <div
+ class="rightCheveronIcon"
+ data-toggle="collapse"
+ href="#open-side-menu-theReports"
+ data-hasCollapsible="true"
+ style=" "></div>
+ </div>
+
+ <div
+ id="open-side-menu-theReports"
+ data-general-section=""
+ class=" collapsable-sub-item-holder collapse ">
+
+  <div class="collapse-items sub-side-links sub-link-"
+ data-active="false">
+ <a href="/reports/myreports">My Reports</a>
+ </div>
+  <div class="collapse-items sub-side-links sub-link-overView"
+ data-active="false">
+ <a href="/reports">Overview</a>
+ </div>
+  <div class="collapse-items sub-side-links sub-link-theGivingReports"
+ data-active="false">
+ <a href="/reports/giving">Giving</a>
+ </div>
+  <div class="collapse-items sub-side-links sub-link-theAttendanceReports"
+ data-active="false">
+ <a href="/reports/attendance/sessions">Attendance</a>
+ </div>
+  <div class="collapse-items sub-side-links sub-link-memberReports"
+ data-active="false">
+ <a href="/reports/membership">Individuals</a>
+ </div>
+  </div>
+   
+      <div
+ class="side-nav-sub-itm-holder"
+ id="main-side-item-theSchedules"
+ data-linkType="theSchedules"
+ data-lowerSecShowing="false">
+
+  
+ <a
+ style="display:block"
+ href="/schedules/my">
+
+ <div class="fas fa-calendar-check sideIcons"></div>
+ </a>
+ <a
+ style="display:block"
+ href="/schedules/my">
+
+ <div
+ class="sub-item"
+ data-link="/schedules/my"
+ style="">
+
+ Schedules
+ </div>
+ </a>
+ <div
+ class="rightCheveronIcon"
+ data-toggle="collapse"
+ href="#open-side-menu-theSchedules"
+ data-hasCollapsible="true"
+ style=" "></div>
+ </div>
+
+ <div
+ id="open-side-menu-theSchedules"
+ data-general-section=""
+ class=" collapsable-sub-item-holder collapse ">
+
+  <div class="collapse-items sub-side-links sub-link-overView"
+ data-active="false">
+ <a href="/schedules/my">My Schedule</a>
+ </div>
+  <div class="collapse-items sub-side-links sub-link-overView"
+ data-active="false">
+ <a href="/schedules">Schedules List</a>
+ </div>
+  </div>
+   
+  <div
+ class="side-nav-sub-itm-holder"
+ id="main-side-item-theWorkflows"
+ data-linkType="theWorkflows"
+ data-lowerSecShowing="false">
+
+  
+ <a
+ style="display:block"
+ href="/workflows">
+
+ <div class="fas fa-stars sideIcons"></div>
+ </a>
+ <a
+ style="display:block"
+ href="/workflows">
+
+ <div
+ class="sub-item"
+ data-link="/workflows"
+ style="">
+
+ Workflows
+ </div>
+ </a>
+ <div
+ class="rightCheveronIcon"
+ data-toggle="collapse"
+ href="#open-side-menu-theWorkflows"
+ data-hasCollapsible="true"
+ style=" "></div>
+ </div>
+
+ <div
+ id="open-side-menu-theWorkflows"
+ data-general-section=""
+ class=" collapsable-sub-item-holder collapse ">
+
+  </div>
+   
+  <div
+ class="side-nav-sub-itm-holder"
+ id="main-side-item-theDashboard"
+ data-linkType="theDashboard"
+ data-lowerSecShowing="false">
+
+  
+ <a
+ style="display:block"
+ href="/dashboard">
+
+ <div class="fas fa-tachometer-alt sideIcons"></div>
+ </a>
+ <a
+ style="display:block"
+ href="/dashboard">
+
+ <div
+ class="sub-item"
+ data-link="/dashboard"
+ style="">
+
+ Dashboard
+ </div>
+ </a>
+ <div
+ class="rightCheveronIcon"
+ data-toggle="collapse"
+ href="#open-side-menu-theDashboard"
+ data-hasCollapsible="true"
+ style=" "></div>
+ </div>
+
+ <div
+ id="open-side-menu-theDashboard"
+ data-general-section=""
+ class=" collapsable-sub-item-holder collapse ">
+
+  </div>
+   
+  <div
+ class="side-nav-sub-itm-holder"
+ id="main-side-item-theForms"
+ data-linkType="theForms"
+ data-lowerSecShowing="false">
+
+  
+ <a
+ style="display:block"
+ href="/forms">
+
+ <div class="fas fa-file-alt sideIcons"></div>
+ </a>
+ <a
+ style="display:block"
+ href="/forms">
+
+ <div
+ class="sub-item"
+ data-link="/forms"
+ style="">
+
+ Forms
+ </div>
+ </a>
+ <div
+ class="rightCheveronIcon"
+ data-toggle="collapse"
+ href="#open-side-menu-theForms"
+ data-hasCollapsible="true"
+ style=" "></div>
+ </div>
+
+ <div
+ id="open-side-menu-theForms"
+ data-general-section=""
+ class=" collapsable-sub-item-holder collapse ">
+
+  </div>
+ 
+ <div class="side-nav-sub-itm-holder collapse-side-holder" data-hasCollapsible="false">
+ <div class="sideIcons far fa-chevron-circle-left" id="collapseIcon"></div>
+ <div class="sub-item collapse-menu" style="">COLLAPSE</div>
+ </div>
+ </div>
+</div>
+<div id="semi-clear-overlay-id" class="semi-clear-overlay" style="display: none">
+</div>
+
+
+ <div class="mobile-menu-content-overlay
+ unity-color
+ semi-clear-overlay
+ mobile-full-menu-right
+ mobile-side-menu-click-target"
+>
+ <div class="mobile-full-upper-top">
+    <div class="mobile-full-menu-row">
+ <div class="mobile-icons fas fa-bell unity-color">
+ <a href="/log/messages">
+ <span>Notifications</span>
+ </a>
+ </div>
+ <div class="notificationCount" style=";">
+ 2
+ </div>
+ </div>
+    <div class="mobile-full-menu-row utilities-row mobile-full-menu-toggle" data-toggle="collapse" href="#mobile-right-collapse">
+ <div class="mobile-icons fas fa-cog settings unity-color">
+ <span>Settings</span>
+ </div>
+ <div class="rightCheveronIcon"></div>
+ </div>
+  <div class="collapse" id="mobile-right-collapse">
+         <div class="collapse-box-items unity-color">
+ <a href="/workflows" class="unity-no-hover">
+ <span class="unity-color inactive"
+ style="position: relative; left: 55px;">
+ Workflows
+ </span>
+ </a>
+ <div class="black-item-highlight inactive"></div>
+ </div>
+    <div class="collapse-box-items unity-color">
+ <a href="/log" class="unity-no-hover">
+ <span class="unity-color inactive"
+ style="position: relative; left: 55px;">
+ System Log
+ </span>
+ </a>
+ <div class="black-item-highlight inactive"></div>
+ </div>
+   </div>
+ <div class="mobile-full-menu-row">
+ <div class="fas fa-question-circle mobile-icons unity-color">
+  <a href="#" class="mb-help-link"
+ data-ticket-function="mb_submit_ticket"
+ data-lid="45"
+ data-domain="documentation.fellowshiponego.com"
+ >
+ <span>Help</span>
+ </a>
+  </div>
+ </div>
+ </div>
+</div>
+
+
+  <div id="page" class="container page-and-pageTitle ">
+ <div class="row">
+ <div id="content-header">
+  <!-- "New alert" used in My Reports (Jira SSD-3272)  -->
+ <div id="floatingAlertContainer">
+ <div class="alert alert-success alert-dismissable hidden origin">
+ <i class="fas fa-check"></i>
+ <span id="message"> Message </span>
+ <a href="#" data-dismiss="alert" aria-hidden="true">
+ <i class="fas fa-times"></i>
+ </a>
+ </div>
+ <div class="alert alert-warning alert-dismissable hidden origin">
+ <i class="fas fa-exclamation-triangle"></i>
+ <span id="message"> Message </span>
+ <a href="#" data-dismiss="alert" aria-hidden="true">
+ <i class="fas fa-times"></i>
+ </a>
+ </div>
+ <div class="alert alert-info alert-dismissable hidden origin">
+ <i class="fas fa-info-circle"></i>
+ <span id="message"> Message </span>
+ <a href="#" data-dismiss="alert" aria-hidden="true">
+ <i class="fas fa-times"></i>
+ </a>
+ </div>
+ </div>
+ <div class="page-top-title ">
+  <div class="pg-title-container">
+ <div class="pg-title">Mario Mario</div>
+ <div class="pg-title-nav">
+  <div class="common-action-icon-row">
+            <span>
+            <span data-toggle="tooltip" data-container="body" title="Merge with Another Individual">
+                <a href="/members/merge/98295709" class="groupOption profile-action" data-toggle="" data-target="">
+                                    </a>
+            </span>
+        </span>
+            <span>
+            <span data-toggle="tooltip" data-container="body" title="Log Interaction">
+                <a href="#" class="groupOption logInteraction profile-action" data-toggle="modal" data-target="#logInteractionsModal">
+                                            <i class="fas fa-file-alt"></i>
+                                                        </a>
+            </span>
+        </span>
+            <span>
+            <span data-toggle="tooltip" data-container="body" title="Assign Interaction">
+                <a href="#" class="groupOption assignInteraction profile-action" data-toggle="modal" data-target="#assignInteractionsModal">
+                                            <i class="fas fa-comment-alt-lines"></i>
+                                                        </a>
+            </span>
+        </span>
+            <span>
+            <span data-toggle="tooltip" data-container="body" title="Print Profile">
+                <a href="" class="groupOption print-profile-link profile-action" data-toggle="modal" data-target="#printForm">
+                                            <i class="fas fa-download"></i>
+                                                        </a>
+            </span>
+        </span>
+            <span>
+            <span data-toggle="tooltip" data-container="body" title="Edit">
+                <a href="/members/edit/98295709" class="groupOption profile-action" data-toggle="" data-target="">
+                                            <i class="fas fa-pen"></i>
+                                                        </a>
+            </span>
+        </span>
+    </div>
+     <div class="mobile-action-icons">
+                <span data-toggle="tooltip" data-container="body" title="Edit">
+            <a href="/members/edit/98295709" class="groupOption profile-action" data-toggle="" data-target="">
+                                    <i class="fas fa-pen"></i>
+                                            </a>
+        </span>
+        <div class="btn-group pull-right" id="mobileProfileButtons" style="margin-bottom:10px;">
+            <button type="button" class="dropdown-toggle" data-toggle="dropdown">
+                <i class="far fa-1x fa-ellipsis-h"></i>
+            </button>
+            <ul class="dropdown-menu">
+                                                                            <li>
+                            <a href="" class="groupOption print-profile-link profile-action" data-toggle="modal" data-target="#printForm">
+                                                                    <i class="mobile-action-icon fas fa-download"></i>
+                                                                                                <span class="actionTitle">
+                                    Print Profile                                </span>
+                            </a>
+                    </li>
+                                                        <li>
+                            <a href="#" class="groupOption logInteraction profile-action" data-toggle="modal" data-target="#logInteractionsModal">
+                                                                    <i class="mobile-action-icon fas fa-file-alt"></i>
+                                                                                                <span class="actionTitle">
+                                    Log Interaction                                </span>
+                            </a>
+                    </li>
+                                                        <li>
+                            <a href="#" class="groupOption assignInteraction profile-action" data-toggle="modal" data-target="#assignInteractionsModal">
+                                                                    <i class="mobile-action-icon fas fa-comment-alt-lines"></i>
+                                                                                                <span class="actionTitle">
+                                    Assign Interaction                                </span>
+                            </a>
+                    </li>
+                                                        <li>
+                            <a href="/members/merge/98295709" class="groupOption profile-action" data-toggle="" data-target="">
+                                                                <span class="actionTitle">
+                                    Merge with Another Individual                                </span>
+                            </a>
+                    </li>
+                            </ul>
+        </div>
+    </div>
+
+  
+  </div>
+ </div>
+ 
+ </div>
+ 
+   <ul id="quickLinks" class="nav nav-tabs">
+ <li data-test="members/view/98295709"  class=" active" ><a href="/members/view/98295709">Profile</a></li><li data-test="members/family/98295709"  class=" " ><a href="/members/family/98295709">Family</a></li><li data-test="members/timeline/98295709"  class=" " ><a href="/members/timeline/98295709">Timeline</a></li><li data-test="members/giving/98295709"  class=" " ><a href="/members/giving/98295709">Giving</a></li><li class="dropdown" style="display:none;">
+ <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+ More <span class="rightCheveronIcon"></span>
+ </a>
+ <ul class="dropdown-menu">
+ <li style="display:none;" data-test="members/view/98295709"  class=" active" ><a href="/members/view/98295709">Profile</a></li><li style="display:none;" data-test="members/family/98295709"  class=" " ><a href="/members/family/98295709">Family</a></li><li style="display:none;" data-test="members/timeline/98295709"  class=" " ><a href="/members/timeline/98295709">Timeline</a></li><li style="display:none;" data-test="members/giving/98295709"  class=" " ><a href="/members/giving/98295709">Giving</a></li>
+ </ul>
+ </li>
+ </ul>
+   </div>
+
+  
+ <div class="col-md-12 main-holder ">
+ <div class="mainHolderOverlay"></div>
+
+
+ 
+ 
+ 
+ 
+  
+ <div class="row" id="memberPageHolderRow" style="clear:both;">
+    <div class="col-xs-12 col-md-4 left-container">
+
+        <!-- Quick info card -->
+        <div class="panel panel-default personal-panel">
+            <div class="panel-body">
+                <div class="row ">
+                    <!-- Profile picture -->
+                    <div class="profile-responsive">
+                                                    <div class="user-picture img-from-background img-circle hover-me-magnify"
+                                 data-toggle="modal"
+                                 data-target="#profileImageEnlargeModal"
+                                 style="background-image: url(//jamesriver.fellowshiponego.com/upload/jamesriver/profilePictures/98295709_thumb.jpg?1781537718);">
+                            </div>
+                                            </div>
+
+                    <!-- Three dots menu -->
+                    <div class="col-xs-2 pull-right">
+                                                    <div class="btn-group pull-right" id="searchOptionsGroup" style="margin-bottom:10px;">
+                                <button type="button" class="dropdown-toggle" data-toggle="dropdown">
+                                <i class="far fa-1x fa-ellipsis-h"></i>
+                                </button>
+                                <ul class="dropdown-menu">
+                                                                        <li>
+                                        <a href="" target="_blank" id="printProfileLink" data-toggle="modal" data-target="#printForm">Print Profile</a>
+                                    </li>
+                                                                                                                                        <li>
+                                        <a href="" target="_blank" id="printProfileVisibilityLink" data-toggle="modal" data-target="#editProfileVisibilityModal">Profile Visibility</a>
+                                    </li>
+                                                                </ul>
+                            </div>
+                                            </div>
+
+                    <!-- Member basic info -->
+                    <div class="col-xs-7 family-name">
+                        <h4>
+                                                            Mario Mario                                                    </h4>
+                        
+                                                    <p>98295709</p>
+                                                                            <p>Male</p>
+                                                
+                                                                                    <p>45 yrs (07/09/1981)</p>
+                                                                        </div>
+                </div>
+
+                <div class="row">
+                    <!-- <div class="icons-and-badges"> -->
+                    <div class="col-xs-12">
+                                                    
+                                            </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-default info-panel contact-panel">
+        <div class="panel-heading">
+            Contact Info
+        </div>
+        <div class="panel-body">
+        <div class="row no-margin info-left-column">
+
+                            <div class="info-lbl contact-lbl">
+                    <p class="">
+                        Phone (Home)
+                    </p>
+                </div>
+                                        <div class="info-lbl contact-lbl">
+                    <p class="">
+                        Phone (Cell)
+                    </p>
+                </div>
+                                        <div class="info-lbl contact-lbl">
+                    <p class="">
+                        Phone (Work)
+                    </p>
+                </div>
+                                                                                    <div class="info-lbl contact-lbl">
+                        <p class="">
+                            Email
+                        </p>
+                    </div>
+                                                                    </div>
+
+        <div class="row no-margin info-right-column">
+                            <div class="info-details contact-details">
+                    <p class="">
+                        555-888-0000                    </p>
+                </div>
+                                        <div class="info-details contact-details">
+                    <p class="">
+                        123-456-7890                    </p>
+                </div>
+                                        <div class="info-details contact-details">
+                    <p class="">
+                        900-590-37325                    </p>
+                </div>
+                                                                                    <div class="info-details contact-details">
+                        <p class="">
+                            <a href="mailto:nintendo@nintendo.com">
+                                nintendo@nintendo.com                            </a>
+                        </p>
+                    </div>
+                                                                    </div>
+
+        </div>
+    </div>
+                <div class="panel panel-default info-panel address-panel">
+            <div class="panel-heading">
+                Address            </div>
+            <div class="panel-body">
+                <div class="row no-margin info-left-column">
+                                                        </div>
+
+                <div class="row no-margin info-right-column full-max-width">
+                                            <div class="info-details address-details">
+                            <p class="">
+                                                                    <a target="_blank" href="https://maps.google.com/maps?f=q&source=s_q&hl=en&q=3109 W Buckshot Ln Springfield, MO 65810-1921">
+                                        3109 W Buckshot Ln                                    </a>
+                                                                <span>
+                                    Springfield, MO 65810-1921                                </span>
+                                <span>
+                                    US                                </span>
+                                                            </p>
+                        </div>
+                                                        </div>
+
+            </div>
+        </div>
+    
+            <div class="panel panel-default info-panel family-panel mobile-only">
+            <div class="panel-heading">
+                Family
+            </div>
+            <div class="panel-body">
+                <div class="row no-margin">
+                                            <div class="col-xs-12 noPad family-item">
+                            <div class="col-xs-3 noPad family-relationship">
+                                <h5>
+                                    Primary                                </h5>
+                            </div>
+                            <div class="col-xs-3 mobile-family-img-holder">
+                                                                    <div class="user-initials">
+                                        MM                                    </div>
+                                                            </div>
+                            <div class="col-xs-6 noPad">
+                                                                                                            <p>
+                                            <a href="/members/view/98295709">
+                                                Mario Mario (98295709)                                            </a>
+                                        </p>
+                                                                                                                                        <p>
+                                        <span class="mobile-only-inline">(</span>45 yrs<span class="mobile-only-inline">)</span>                                    </p>
+                                
+                                                            </div>
+                        </div>
+                                            <div class="col-xs-12 noPad family-item">
+                            <div class="col-xs-3 noPad family-relationship">
+                                <h5>
+                                    Brother                                </h5>
+                            </div>
+                            <div class="col-xs-3 mobile-family-img-holder">
+                                                                    <div class="user-initials">
+                                        LM                                    </div>
+                                                            </div>
+                            <div class="col-xs-6 noPad">
+                                                                                                            <p>
+                                            <a href="/members/view/98304527">
+                                                Luigi Mario (98304527)                                            </a>
+                                        </p>
+                                                                                                    
+                                                            </div>
+                        </div>
+                                    </div>
+            </div>
+        </div>
+                <div class="panel panel-default info-panel date-panel">
+            <div class="panel-heading">
+                Dates
+            </div>
+            <div class="panel-body">
+                <div class="row no-margin info-left-column">
+                                            <div class="info-lbl date-lbl">
+                            <p class="">
+                                Last Check-In Date
+                            </p>
+                        </div>
+                                        
+                                            <div class="info-lbl date-lbl">
+                            <p class="">
+                                Birthday                            </p>
+                        </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <div class="row no-margin">
+                            <div class="info-lbl date-lbl">
+                                <p class="">
+                                    Created
+                                </p>
+                            </div>
+                        </div>
+                                                                <div class="row no-margin">
+                            <div class="info-lbl date-lbl">
+                                <p class="">
+                                    Recent Activity Date
+                                </p>
+                            </div>
+                        </div>
+                                    </div>
+                <div class="row no-margin info-right-column">
+                                            <div class="info-details date-details">
+                            <p class="">
+                                Never                            </p>
+                        </div>
+                                                                                    <div class="info-details date-details">
+                            <p class="">
+                            45 yrs (07/09/1981)                            </p>
+                        </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <div class="info-details date-details">
+                            <p class="">
+                                Oct 01, 2025 8:07am                            </p>
+                        </div>
+                    
+                                            <div class="info-details date-details">
+                            <p class="">
+                                Never                            </p>
+                        </div>
+                                    </div>
+            </div>
+        </div>
+                    <div class="panel panel-default info-panel other-panel">
+            <div class="panel-heading">
+                Additional Details
+            </div>
+            <div class="panel-body">
+                <div class="row no-margin info-left-column">
+                                                                                                                                <div class="noPad info-lbl other-lbl">
+                                <p class="">
+                                    Relationship to JRC                                </p>
+                            </div>
+                                                                                    <div class="noPad info-lbl other-lbl">
+                                <p class="">
+                                    Relationship to JRC Date                                </p>
+                            </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </div>
+                <div class="row no-margin info-right-column">
+                                                                                                                                <div class="info-details other-details">
+                                <p class="">
+                                    System Profile                                </p>
+                            </div>
+                                                                                    <div class="info-details other-details">
+                                <p class="">
+                                    10/01/2025                                </p>
+                            </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </div>
+            </div>
+        </div>
+        </div>
+    <div class="col-xs-12 col-md-8 right-container">
+            <div class="panel panel-default info-panel family-panel">
+            <div class="panel-heading">
+                Family
+                            </div>
+            <div class="panel-body">
+                <div class="container noPad">
+                                            <div class="col-sm-4 noPad family-item">
+                            <div class="family-item-pic-holder">
+                                                                    <div class="user-initials">
+                                        MM                                    </div>
+                                                            </div>
+                            <div class="col-sm-8 noPad family-item-details">
+                                <h5>
+                                    Primary                                </h5>
+                                                                    <p>
+                                        <a href="/members/view/98295709">
+                                            Mario Mario (98295709)                                        </a>
+                                    </p>
+                                                                                                    <p>
+                                        45 yrs                                    </p>
+                                
+                                                            </div>
+                        </div>
+                                            <div class="col-sm-4 noPad family-item">
+                            <div class="family-item-pic-holder">
+                                                                    <div class="user-initials">
+                                        LM                                    </div>
+                                                            </div>
+                            <div class="col-sm-8 noPad family-item-details">
+                                <h5>
+                                    Brother                                </h5>
+                                                                    <p>
+                                        <a href="/members/view/98304527">
+                                            Luigi Mario (98304527)                                        </a>
+                                    </p>
+                                                                
+                                                            </div>
+                        </div>
+                                    </div>
+            </div>
+        </div>
+                        <div class="groups-list-filter-holder filter-close collapsable-container">
+            <div class="panel panel-default info-panel groups-panel col-md-8 fewGroups">
+                <a href="#" class="collapse-expand mobile-only" data-toggle="collapse" data-target=".groups-list-filter-holder .panel-body-list">
+                    <div class="plus"></div>
+                </a>
+                <div class="item-count-container mobile-only">
+                    2                </div>
+                <div class="panel-heading">
+                    <p>
+                        Groups                    </p>
+                    <a href="#" class="clear-filters">Clear Filters</a>
+                    <button type="button" class="btn group-filter filterIcon hide-itm">
+                    </button>
+                </div>
+                <div class="panel-body collapse panel-body-list">
+                    <div class='no-groups-message' style="">No Groups found.</div>
+                    <ul class="list-group" id="memberGroupsHolder" style="">
+                                            <li title="*******Test "
+                            data-name="*******Test"
+                            class="list-group-item
+                            active-group active_in_group"
+                            data-properties="">
+                            <div class="row">
+                                <div class="col-xs-8 col-md-9 group-name-row-item">
+                                                                        <a href="/members/group/3194028" >*******Test</a>                                </div>
+                                <div class="col-xs-4 col-md-3 join-date-holder">
+                                    <span class="pull-right" style="color: rgb(174, 174, 174);">
+                                    05/26/2026                                    </span>
+                                </div>
+                            </div>
+                        </li>
+                                            <li title="♥Data - For Training and Testing Only "
+                            data-name="♥Data - For Training and Testing Only"
+                            class="list-group-item
+                            active-group active_in_group"
+                            data-properties="">
+                            <div class="row">
+                                <div class="col-xs-8 col-md-9 group-name-row-item">
+                                                                        <a href="/members/group/3186163" >♥Data - For Training and Testing Only</a>                                </div>
+                                <div class="col-xs-4 col-md-3 join-date-holder">
+                                    <span class="pull-right" style="color: rgb(174, 174, 174);">
+                                    10/01/2025                                    </span>
+                                </div>
+                            </div>
+                        </li>
+                                        </ul>
+
+                    
+                                    </div>
+            </div>
+            <div class="panel panel-default info-panel group-options-panel">
+                <div class="panel-heading">
+                    <button type="button" class="btn groups-list-close pull-right">
+                        <div class="x"></div>
+                    </button>
+                </div>
+                <div class="panel-body">
+                    <div class="form-group show-states-holder">
+                        <h5>Show</h5>
+                        <div class="radio radio-sm">
+                            <input type="radio" name="show-states" id="radio-active" value="active" checked>
+                            <label for="radio-active">Active</label>
+                        </div>
+                        <div class="radio radio-sm">
+                            <input type="radio" name="show-states" id="radio-inactive" value="inactive">
+                            <label for="radio-inactive">Inactive</label>
+                        </div>
+                        <div class="radio radio-sm">
+                            <input type="radio" name="show-states" id="radio-archived" value="archived">
+                            <label for="radio-archived">Archived</label>
+                        </div>
+                    </div>
+                    <div class="form-group groupFilterMode">
+                        <h5>Mode</h5>
+                        <div class="radio radio-inline radio-sm">
+                            <input type="radio" value="ANY" name="groupPropFilterType" class="groupFilterType" id="radio-any" checked>
+                            <label for="radio-any">Any</label>
+                        </div>
+                        <div class="radio radio-inline radio-sm">
+                            <input type="radio" value="ALL" name="groupPropFilterType" class="groupFilterType" id="radio-all">
+                            <label for="radio-all">All</label>
+                        </div>
+                    </div>
+
+                    
+                </div>
+            </div>
+        </div>
+                <div class="panel panel-default info-panel note-panel collapsable-container">
+            <a href="#" class="collapse-expand mobile-only" data-toggle="collapse" data-target=".note-panel .panel-body">
+                <div class="plus"></div>
+            </a>
+            <div class="item-count-container mobile-only">
+                2            </div>
+            <div class="panel-heading">
+                Notes
+            </div>
+            <div class="panel-body collapse">
+                                                <ul class="nav nav-tabs ">
+                                            <li class="showNoteLink active" data-type="personal">
+                            Personal
+                        </li>
+                                            <li class="showNoteLink " data-type="child_checkin">
+                            Badge Note                        </li>
+                </ul>
+                                <div class="row no-margin">
+                    <div class="col-xs-10 col-sm-11" id="noteHolder">
+                                            </div>
+                    <input type="hidden" id="canEditCheckinNote" value="0">
+                    <div class="col-xs-2 col-sm-1 text-right editIconHolder">
+                        <a href="#"
+                           style=""
+                           id="editNoteLink"
+                           class="editIcon"
+                           data-type="3186163"
+                           data-toggle="modal"
+                           data-target="#noteEditModal"
+                           title="Add a Note">
+                        </a>
+                    </div>
+                </div>
+
+                <span id="noteDateUpdated">
+                                    </span>
+            </div>
+        </div
+                        <div class="panel panel-default info-panel interaction-panel collapsable-container">
+                <a href="#" class="collapse-expand mobile-only" data-toggle="collapse" data-target=".interaction-panel .panel-body">
+                    <div class="plus"></div>
+                </a>
+                <div class="item-count-container mobile-only">
+                    3                </div>
+                <div class="panel-heading">
+                    <p>
+                        Interactions
+                    </p>
+                    <div class="dropdown pull-right">
+                        <button type="button" class="dropdown-toggle pull-right" id="dropdownActionMenu" data-toggle="dropdown" aria-expanded="true">
+                        <i class="far fa-1x fa-ellipsis-h"></i>
+                        </button>
+                        <ul id="dropdownActionMenuList" class="dropdown-menu" role="menu" aria-labelledby="dropdownActionMenu">
+                            <li class="disabled" role="presentation">
+                                <a role="menuitem" tabindex="-1" href="#" data-value="all">Show All</a>
+                            </li>
+                            <li   role="presentation">
+                                <a role="menuitem" tabindex="-1" href="#" data-value="completed">Completed</a>
+                            </li>
+                            <li class="disabled" role="presentation">
+                                <a role="menuitem" tabindex="-1" href="#" data-value="outstanding">Outstanding</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="panel-body collapse">
+                    <p class="no-interactions text-center">No results found.</p>
+                    <div class="div_content table-responsive" id="person-interactionsTable">
+			<table class="table sortable tableDataContent" id="person-interactions" style="">
+			<thead>
+				<tr><th  scope="col"></th><th  scope="col">Action</th><th  scope="col">Assigned to</th><th  scope="col">Date</th></tr></thead><tbody><tr  class="action-status-completed"><td ><span class="check"></span></td><td ><div><a href="/interactions/edit/866464" >General Communication- ALL ACCESS</a><span>Said hi to Mario.</span></div></td><td ><a href="/members/view/56297281" >Nate Kean (56297281)</a></td><td >06/14/2026</td></tr><tr  class="action-status-completed"><td class="alt"><span class="check"></span></td><td class="alt"><div><a href="/interactions/edit/821386" >General Communication- ALL ACCESS</a><span>hi</span></div></td><td class="alt"><a href="/members/view/56297281" >Nate Kean (56297281)</a></td><td class="alt">12/18/2025</td></tr><tr  class="action-status-completed"><td ><span class="check"></span></td><td ><div><a href="/interactions/edit/821387" >General Communication- ALL ACCESS</a><span>No action taken.</span></div></td><td ><a href="/members/view/56297281" >Nate Kean (56297281)</a></td><td >12/18/2025</td></tr></tbody>
+			</table>
+        </div>                    <p class="view-all text-center">
+                        <a href="/members/timeline/98295709?dateRangeType=alltime&types[]=interaction">
+                            View All
+                        </a>
+                    </p>
+                </div>
+            </div>
+                            <div class="panel panel-default info-panel doc-panel collapsable-container">
+            <a href="#" class="collapse-expand mobile-only" data-toggle="collapse" data-target=".doc-panel .panel-body">
+                <div class="plus"></div>
+            </a>
+            <div class="item-count-container mobile-only">
+                0            </div>
+            <div class="panel-heading">
+                Documents
+            </div>
+            <div class="panel-body collapse">
+                                    <div class="no-docs text-center">No documents to display</div>
+                                <div class="row doc-header" style="display: none;">
+                    <div class="col-xs-9 col-sm-6 noPad">
+                        File Name
+                    </div>
+                    <div class="col-xs-3 col-sm-6 text-right noPad">
+                        Date Added
+                    </div>
+                </div>
+                <ul class="list-group" id="memberDocumentsList">
+                                </ul>
+                <form action="/js/uploadDocument" class="dropzone" id="myDropzone">
+                    <input type="hidden" name="uid" value="98295709" />
+                    <div class="dz-default dz-message text-center" data-dz-message>
+                        <div class="drop-file-text-holder">
+                            <p class="uploadIcon"></p>
+                            <p>Drop file here or <span>browse</span></p>
+                        </div>
+                    </div>
+                    <div class="progress-holder">
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%"></div>
+                        </div>
+                        <h4 class="upload-txt">Uploading...</h4>
+                    </div>
+                </form>
+            </div>
+        </div>
+                <div class="panel panel-default info-panel doc-panel collapsable-container">
+            <a href="#" class="collapse-expand mobile-only" data-toggle="collapse" data-target=".doc-panel .panel-body">
+                <div class="plus"></div>
+            </a>
+            <div class="item-count-container mobile-only">
+                0            </div>
+            <div class="panel-heading">
+                Schedules
+            </div>
+            <div class="panel-body collapse">
+                                    <div class="no-docs text-center">No upcoming schedules to display</div>
+                            </div>
+        </div>
+        </div>
+</div>
+ 
+ </div>
+
+  </div>
+ <div class="footer container">
+ <!-- edit footer items here -->
+ <div id="footer_links">
+ 
+ <!-- Made in: 2.1791secs -->
+ </div>
+ <div id="copyright">
+  Copyright &copy; 2026 FellowshipOne Go
+  </div>
+ <!-- end footer items -->
+ </div>
+ </div>
+ 
+  </div>  <ul class="ui-autocomplete ui-front ui-menu ui-widget" id="ui-widget-top-header-search" tabindex="0"
+ style="display: none;"></ul>
+ <div class="modal fade" id="profileImageEnlargeModal" style="display:none;"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            </div>
+            <div class="modal-body">
+                <img src="//jamesriver.fellowshiponego.com/upload/jamesriver/profilePictures/98295709_orig.jpg?1781537718" class="profile-photo-orig" />
+            </div>
+            <div class="modal-footer text-center">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">DONE</button>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .90width-center { width: 90%; margin: 0px auto; min-height:1px; height: auto; overflow:hidden; }
+    .center-align { text-align:center; }
+    .profile-photo-orig { max-width:100%; height: auto; }
+</style><!-- Modal -->
+<div class="modal fade" id="pmmMemberBackgroundCheckModal" tabindex="-1" role="dialog" aria-labelledby="pmmMemberBackgroundCheckModal" aria-hidden="true" >
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title" id="myModalLabel" style="display:none;">Background Check (1/4) - Service Selection</h4>
+                <h4 class="modal-title" id="ModalLabel" >Background Check Order Form</h4>
+            </div>
+            <div class="modal-body">            </div>
+        </div>
+    </div>
+</div><div class="modal fade" id="noteEditModal" style="display:none;"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title" id="myModalLabel">Edit Note</h4>
+            </div>
+            <form action="/members/add_note/98295709" id="addNoteForm" method="POST">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Note</label>
+                        <input type="hidden" name="nid" id="editNoteNid" value="" />
+                        <input type="hidden" name="type" id="editNoteType" value="" />
+                        <textarea id="editNoteNote" class="form-control" name="note" style="height:250px;"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input class="btn btn-success" type="submit" value="Save" id="editNoteSave" />
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div><!-- Modal -->
+<div class="modal fade" id="printForm" tabindex="-1" role="dialog" style="display:none;" aria-labelledby="printForm" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form action="/members/view/98295709/print?" role="form" method="POST" name="printForm">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title" id="myModalLabel">Print</h4>
+                </div>
+                <div class="modal-body">
+                                    <div class="checkbox">
+                        <input type="checkbox" id="includeInteractions" name="includeInteractions" value="true" style="width:auto;"/>
+                        <label for="includeInteractions">
+                            Include Interactions
+                        </label>
+                    </div>
+                                                    <div class="checkbox">
+                        <input type="checkbox" id="includeNotes" name="includeNotes" value="true" style="width:auto;"/>
+                        <label for="includeNotes">
+                            Include Notes
+                        </label>
+                    </div>
+                                                    <div class="checkbox">
+                        <input type="checkbox" id="includeMap" name="includeMap" checked="checked" value="true" style="width:auto;"/>
+                        <label for="includeMap">
+                            Include Map
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Directions From: </label>
+                        <textarea id="" name="directions" class="form-control">6100 North 19th St
+Ozark, MO 65721</textarea>
+                    </div>
+                                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <input type="submit" class="btn btn-success" id="memberPrintSubmit" value="Print">
+                </div>
+            </form>
+        </div>
+    </div>
+</div><div class="modal" id="documentUploadModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>File must be smaller than 10 MB</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Ok</button>
+            </div>
+        </div>
+    </div>
+</div><!-- Modal -->
+<div class="modal fade" id="editProfileVisibilityModal" tabindex="-1" role="dialog" aria-labelledby="editProfileVisibilityModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content vis-modal-content">
+            <form action="/js/editProfileVisibility/98295709" role="form" method="POST" id="editProfileVisibilityForm">
+            <div class="modal-header">
+                <button type="button" class="close x" data-dismiss="modal" aria-hidden="true"></button>
+                <h4 class="modal-title">Visibility Settings</h4>
+            </div>
+            <div class="modal-body vis-modal-body">
+                <div class="wrapper-modal-main">
+                    <div class="vis-heading">
+                        Configure who can view this individual's information by using the selector below.
+                        <span class="help-block">
+                            Leaders can still view contact information if the church allows them to edit this individual's record
+                        </span>
+                        <div style="padding-top: 20px">
+                        <div class='twentyFivePercent inline-float-left vis-column' >Personal Information</div><div class='fifteenPercent inline-float-left vis-column' ></div><div class='twentyPercent inline-float-left vis-column' >Group Leaders</div><div class='twentyPercent inline-float-left vis-column' >Group Members</div><div class='twentyPercent inline-float-left vis-column' >Directory</div>                        </div>
+                    </div>
+                    <div class="vis-container">
+                        <div class="vis-table">
+                                                    <div class="dataRow">
+                                <div class="twentyPercent left">
+                                    Address<br>
+                                    <span class="help-block">
+                                        3109 W Buckshot Ln,<br>Springfield, MO, 65810-1921                                     </span>
+                                </div>
+                                <div class="eightyPercent left">
+                                    <input id="vis-address" type="text" class="vis-data"
+                                        data-field="address"
+                                        data-provide="slider"
+                                        data-slider-ticks="[1, 2, 3, 4]"
+                                        data-slider-ticks-labels='["", "", "", ""]'
+                                        data-slider-min="1"
+                                        data-slider-max="4"
+                                        data-slider-step="1"
+                                        data-slider-value="4"
+                                        data-slider-tooltip="hide"
+                                    />
+                                </div>
+                            </div>
+                                                    <div class="dataRow">
+                                <div class="twentyPercent left">
+                                    Address 2<br>
+                                    <span class="help-block">
+                                                                            </span>
+                                </div>
+                                <div class="eightyPercent left">
+                                    <input id="vis-address2" type="text" class="vis-data"
+                                        data-field="address2"
+                                        data-provide="slider"
+                                        data-slider-ticks="[1, 2, 3, 4]"
+                                        data-slider-ticks-labels='["", "", "", ""]'
+                                        data-slider-min="1"
+                                        data-slider-max="4"
+                                        data-slider-step="1"
+                                        data-slider-value="4"
+                                        data-slider-tooltip="hide"
+                                    />
+                                </div>
+                            </div>
+                                                    <div class="dataRow">
+                                <div class="twentyPercent left">
+                                    Home Phone<br>
+                                    <span class="help-block">
+                                        555-888-0000                                    </span>
+                                </div>
+                                <div class="eightyPercent left">
+                                    <input id="vis-phoneHome" type="text" class="vis-data"
+                                        data-field="phoneHome"
+                                        data-provide="slider"
+                                        data-slider-ticks="[1, 2, 3, 4]"
+                                        data-slider-ticks-labels='["", "", "", ""]'
+                                        data-slider-min="1"
+                                        data-slider-max="4"
+                                        data-slider-step="1"
+                                        data-slider-value="4"
+                                        data-slider-tooltip="hide"
+                                    />
+                                </div>
+                            </div>
+                                                    <div class="dataRow">
+                                <div class="twentyPercent left">
+                                    Cell Phone<br>
+                                    <span class="help-block">
+                                        123-456-7890                                    </span>
+                                </div>
+                                <div class="eightyPercent left">
+                                    <input id="vis-phoneCell" type="text" class="vis-data"
+                                        data-field="phoneCell"
+                                        data-provide="slider"
+                                        data-slider-ticks="[1, 2, 3, 4]"
+                                        data-slider-ticks-labels='["", "", "", ""]'
+                                        data-slider-min="1"
+                                        data-slider-max="4"
+                                        data-slider-step="1"
+                                        data-slider-value="4"
+                                        data-slider-tooltip="hide"
+                                    />
+                                </div>
+                            </div>
+                                                    <div class="dataRow">
+                                <div class="twentyPercent left">
+                                    Work Phone<br>
+                                    <span class="help-block">
+                                        900-590-37325                                    </span>
+                                </div>
+                                <div class="eightyPercent left">
+                                    <input id="vis-phoneWork" type="text" class="vis-data"
+                                        data-field="phoneWork"
+                                        data-provide="slider"
+                                        data-slider-ticks="[1, 2, 3, 4]"
+                                        data-slider-ticks-labels='["", "", "", ""]'
+                                        data-slider-min="1"
+                                        data-slider-max="4"
+                                        data-slider-step="1"
+                                        data-slider-value="4"
+                                        data-slider-tooltip="hide"
+                                    />
+                                </div>
+                            </div>
+                                                    <div class="dataRow">
+                                <div class="twentyPercent left">
+                                    Primary Email<br>
+                                    <span class="help-block">
+                                        nintendo@nintendo.com                                    </span>
+                                </div>
+                                <div class="eightyPercent left">
+                                    <input id="vis-mail" type="text" class="vis-data"
+                                        data-field="mail"
+                                        data-provide="slider"
+                                        data-slider-ticks="[1, 2, 3, 4]"
+                                        data-slider-ticks-labels='["", "", "", ""]'
+                                        data-slider-min="1"
+                                        data-slider-max="4"
+                                        data-slider-step="1"
+                                        data-slider-value="4"
+                                        data-slider-tooltip="hide"
+                                    />
+                                </div>
+                            </div>
+                                                    <div class="dataRow">
+                                <div class="twentyPercent left">
+                                    Secondary Email<br>
+                                    <span class="help-block">
+                                                                            </span>
+                                </div>
+                                <div class="eightyPercent left">
+                                    <input id="vis-secondaryEmail" type="text" class="vis-data"
+                                        data-field="secondaryEmail"
+                                        data-provide="slider"
+                                        data-slider-ticks="[1, 2, 3, 4]"
+                                        data-slider-ticks-labels='["", "", "", ""]'
+                                        data-slider-min="1"
+                                        data-slider-max="4"
+                                        data-slider-step="1"
+                                        data-slider-value="4"
+                                        data-slider-tooltip="hide"
+                                    />
+                                </div>
+                            </div>
+                                                    <div class="dataRow">
+                                <div class="twentyPercent left">
+                                    Birthday<br>
+                                    <span class="help-block">
+                                        1981-07-09                                    </span>
+                                </div>
+                                <div class="eightyPercent left">
+                                    <input id="vis-dateBirth" type="text" class="vis-data"
+                                        data-field="dateBirth"
+                                        data-provide="slider"
+                                        data-slider-ticks="[1, 2, 3, 4]"
+                                        data-slider-ticks-labels='["", "", "", ""]'
+                                        data-slider-min="1"
+                                        data-slider-max="4"
+                                        data-slider-step="1"
+                                        data-slider-value="4"
+                                        data-slider-tooltip="hide"
+                                    />
+                                </div>
+                            </div>
+                                                    <div class="dataRow">
+                                <div class="twentyPercent left">
+                                    Age<br>
+                                    <span class="help-block">
+                                        45 yrs                                    </span>
+                                </div>
+                                <div class="eightyPercent left">
+                                    <input id="vis-age" type="text" class="vis-data"
+                                        data-field="age"
+                                        data-provide="slider"
+                                        data-slider-ticks="[1, 2, 3, 4]"
+                                        data-slider-ticks-labels='["", "", "", ""]'
+                                        data-slider-min="1"
+                                        data-slider-max="4"
+                                        data-slider-step="1"
+                                        data-slider-value="4"
+                                        data-slider-tooltip="hide"
+                                    />
+                                </div>
+                            </div>
+                                                </div>
+                    </div>
+                </div><!-- /.wrapper-modal-main -->
+            </div><!-- /.modal-body -->
+            <input type="hidden" id="hasProposeOnly" value="0">
+            <div class="modal-footer">
+                <button id="applyProfileVisibility" class="btn btn-success pull-right" type="submit" data-confirmation="">
+                    Save
+                </button>
+                <button class="btn btn-cancel pull-right" data-dismiss="modal">
+                    Cancel
+                </button>
+            </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<!-- if the user only has propose edit, need to give them this modal-- see editProfileVisibility.js -->
+
+<!-- Modal -->
+<div class="modal fade" id="membersGroupFilterModal" tabindex="-1" role="dialog" aria-labelledby="membersGroupFilterModal" aria-hidden="true">
+    <div class="modal-dialog" >
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">Filter</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group show-states-holder">
+                    <h5>Show</h5>
+                    <div class="radio radio-sm">
+                        <input type="radio" name="show-states-modal" id="radio-active-modal" value="active" checked>
+                        <label for="radio-active-modal">Active</label>
+                    </div>
+                    <div class="radio radio-sm">
+                        <input type="radio" name="show-states-modal" id="radio-inactive-modal" value="inactive">
+                        <label for="radio-inactive-modal">Inactive</label>
+                    </div>
+                    <div class="radio radio-sm">
+                        <input type="radio" name="show-states-modal" id="radio-archived-modal" value="archived">
+                        <label for="radio-archived-modal">Archived</label>
+                    </div>
+                </div>
+                <div class="form-group groupFilterMode">
+                    <h5>Mode</h5>
+                    <div class="radio radio-inline radio-sm">
+                        <input type="radio" value="OR" name="groupFilterType" class="groupFilterType" id="radio-any-modal" checked>
+                        <label for="radio-any-modal">Any</label>
+                    </div>
+                    <div class="radio radio-inline radio-sm">
+                        <input type="radio" value="AND" name="groupFilterType" class="groupFilterType" id="radio-all-modal">
+                        <label for="radio-all-modal">All</label>
+                    </div>
+                </div>
+                
+                        
+            </div>
+            <div class="custom-footer text-center">
+                <button type="button" class="btn btn-default" id="groupFilterModalClose" data-dismiss="modal">CANCEL</button>
+                <button type="button" class="btn btn-primary" id="applyGroupFilter" data-dismiss="modal">APPLY</button>
+            </div>
+        </div>
+    </div>
+</div><!-- Modal -->
+            <div class="modal fade" id="assignInteractionsModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <form method="post" action="/interactions/assign?destination=%2Fmembers%2Fview%2F98295709" id="assignInteractionForm">
+                            <div class="modal-header">
+                                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                                <h4 class="modal-title" id="myModalLabel">Assign Interaction</h4>
+                            </div>
+                            <div class="modal-body"><input type="hidden" name="completed" value="0"  />
+<input type="hidden" name="date" value=""  />
+
+                                <input type="hidden" name="formId" value="assignInteraction" />
+                                <div class="row">
+                                    <div class="col-md-12 ">
+                                        <div class="form-group"><label for="aid" >Action *</label><select id="aid" name="aid" class="form-control chosen-select" >
+<option value="210">General Communication- ALL ACCESS</option>
+<option value="247">Praise Report - ALL ACCESS</option>
+<option value="237">Care Calls - ALL ACCESS</option>
+<option value="232">Life Event- ALL ACCESS</option>
+<option value="234">Prayer Request- CONFIDENTIAL</option>
+<option value="288">Engagement Follow-Up</option>
+<option value="218">Flowers & Gifts</option>
+<option value="200">Pastoral Care- CONFIDENTIAL</option>
+<option value="221">Funeral</option>
+<option value="220">POC/POF</option>
+<option value="216">Surgery Scheduled</option>
+<option value="217">Hospital Visit</option>
+<option value="224">Nursing Home/Homebound Visit</option>
+<option value="227">Dream Team Interest</option>
+<option value="201">Dream Team Updates</option>
+<option value="239">Dream Team Taking a Break</option>
+<option value="250">Event Dream Team Updates</option>
+<option value="284">Dream Team Return to Data</option>
+<option value="233">No Longer Attending</option>
+<option value="203">Discipleship</option>
+<option value="193">Life Group/Freedom Group Follow-Up</option>
+<option value="197">Life Classes/Counseling Interest </option>
+<option value="281">Life Class Graduate</option>
+<option value="202">Church & Community Care</option>
+<option value="280">Benevolence Assistance </option>
+<option value="214">JR Academy Schedule A Tour</option>
+<option value="252">JR Academy Enrollment Communication</option>
+<option value="219">New James River Kids Student</option>
+<option value="228">Youth Communication</option>
+<option value="225">Camp Flags</option>
+<option value="188">Sisterhood Cares - CONFIDENTIAL</option>
+<option value="226">Baby Dedication</option>
+<option value="207">Cherish Kids</option>
+<option value="255">Accounting - CONFIDENTIAL</option>
+<option value="253">New Visitor Connections Follow-Up</option>
+<option value="272">New Visitor Connections Follow-up - YOUTH</option>
+<option value="229">Joining the Online Campus Follow-Up</option>
+<option value="258">New Visitor Follow-Up: Cookie Visit</option>
+<option value="257">New Visitor Follow- Up: Phone Call</option>
+<option value="246">New Visitor Schedule a Visit Follow-Up</option>
+<option value="204">JRY Parent Visit Interest Follow-Up</option>
+<option value="1">Altar Follow-Up</option>
+<option value="245">Altar Response Special Need</option>
+<option value="238">Youth Altar Notes</option>
+<option value="196">New Dream Team Prospect </option>
+<option value="279">Membership Update</option>
+<option value="248">Membership Covenant Received</option>
+<option value="249">Membership Covenant Follow-Up -CONFIDENTIAL</option>
+<option value="275">Returning to JRC</option>
+<option value="273">Event Registration Follow-Up</option>
+<option value="251">Dream Team Prospects: Youth</option>
+<option value="261">Dream Team Prospects: Parking</option>
+<option value="260">Dream Team Prospects: Hosting</option>
+<option value="262">Dream Team Prospects: Worship/Production</option>
+<option value="266">Dream Team Prospects: Discipleship</option>
+<option value="264">Dream Team Prospects: Cafe/Resource</option>
+<option value="267">Dream Team Prospects: Church/Community Care</option>
+<option value="265">Dream Team Prospects: Connections</option>
+<option value="263">Dream Team Prospects: Security/Medical</option>
+<option value="269">Dream Team Prospects: Online</option>
+<option value="259">Dream Team Prospects: JR Kids</option>
+<option value="268">Dream Team Prospects: Legacy</option>
+<option value="270">Dream Team Prospects: Additional Ministry</option>
+<option value="283">Expired Dream Team</option>
+<option value="189">Background Screening Communication</option>
+<option value="195">Data Team - Freedom Group Participant</option>
+<option value="209">Data Team - Profile Verification</option>
+<option value="287">Data Team - GrowTrack Verification</option>
+<option value="293">Data Team - Youth Parent Visit Verificaton</option>
+<option value="244">Security Check-In</option>
+<option value="271">INACTIVE - GrowTrack Call Blitz</option>
+<option value="254">DO NOT USE - Online New Visitor Follow-Up</option>
+<option value="274">DO NOT USE - Living Free Graduate</option>
+<option value="208">DO NOT USE - Miscellaneous Notes & Communication</option>
+<option value="235">DO NOT USE - New Visitor Follow-Up</option>
+<option value="222">DO NOT USE - Disapproved Worker</option>
+<option value="199">DO NOT USE - Prayer Follow-Up</option>
+<option value="236">DO NOT USE - Covid Care</option>
+</select>
+                                        </div>
+                                        <div class="form-group"><label for="assignedName" >Assign To *</label>
+                                            <input type="text" placeholder="Search..." name="assignedName" class="form-control assignedName" />
+                                            <div style="display:none;" class="errorText" id="assignedEmailCheck">
+                                            </div>
+                                            <span class="help-block">Choose a name from the suggestion list.</span>
+                                            <input type="hidden" name="assignedUid" class="assignedUid" />
+                                        </div>
+                                        <div class="form-group"><label for="memberName" >Individual *</label><p>Mario Mario</p><input type="hidden" name="uid" class="uid" value="98295709" />
+                                        </div>
+                                        <div class="form-group"><label for="instructions" >Interaction Instructions *</label><textarea id="instructions" name="instructions" class="form-control" style="min-height:100px;" ></textarea>
+                                        </div>
+                                        <div class="form-group"><label for="date" >To Be Completed By </label><input type="text" id="completeByDate" name="date" value="" class="form-control"  />
+                                        </div>
+                                        <div class="form-group">
+                                            <label id="notifyOnComplete" class="check-container"name="notifyOnComplete">
+                                            Notify Me On Completion<input type="checkbox" id="notifyOnComplete" name="notifyOnComplete" value="1" class="checkbox checkbox-sm"  />
+                                                <span class="checkmark"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <input type="submit" id="assignInteractionSubmit" class="btn btn-success" value="Save" />
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="logInteractionsModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                <div class="modal-content">
+                    <form method="post" role="form" id="logInteractionForm">
+                    <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title" id="myModalLabel">Log Interaction</h4>
+                    </div>
+                    <div class="modal-body"><input type="hidden" name="formId" value="logInteraction" /><input type="hidden" name="completed" value="1"  />
+<div class="form-group"><label for="aid" >Action *</label><select id="aid" name="aid" class="form-control chosen-select" >
+<option value="210">General Communication- ALL ACCESS</option>
+<option value="247">Praise Report - ALL ACCESS</option>
+<option value="237">Care Calls - ALL ACCESS</option>
+<option value="232">Life Event- ALL ACCESS</option>
+<option value="234">Prayer Request- CONFIDENTIAL</option>
+<option value="288">Engagement Follow-Up</option>
+<option value="218">Flowers & Gifts</option>
+<option value="200">Pastoral Care- CONFIDENTIAL</option>
+<option value="221">Funeral</option>
+<option value="220">POC/POF</option>
+<option value="216">Surgery Scheduled</option>
+<option value="217">Hospital Visit</option>
+<option value="224">Nursing Home/Homebound Visit</option>
+<option value="227">Dream Team Interest</option>
+<option value="201">Dream Team Updates</option>
+<option value="239">Dream Team Taking a Break</option>
+<option value="250">Event Dream Team Updates</option>
+<option value="284">Dream Team Return to Data</option>
+<option value="233">No Longer Attending</option>
+<option value="203">Discipleship</option>
+<option value="193">Life Group/Freedom Group Follow-Up</option>
+<option value="197">Life Classes/Counseling Interest </option>
+<option value="281">Life Class Graduate</option>
+<option value="202">Church & Community Care</option>
+<option value="280">Benevolence Assistance </option>
+<option value="214">JR Academy Schedule A Tour</option>
+<option value="252">JR Academy Enrollment Communication</option>
+<option value="219">New James River Kids Student</option>
+<option value="228">Youth Communication</option>
+<option value="225">Camp Flags</option>
+<option value="188">Sisterhood Cares - CONFIDENTIAL</option>
+<option value="226">Baby Dedication</option>
+<option value="207">Cherish Kids</option>
+<option value="255">Accounting - CONFIDENTIAL</option>
+<option value="253">New Visitor Connections Follow-Up</option>
+<option value="272">New Visitor Connections Follow-up - YOUTH</option>
+<option value="229">Joining the Online Campus Follow-Up</option>
+<option value="258">New Visitor Follow-Up: Cookie Visit</option>
+<option value="257">New Visitor Follow- Up: Phone Call</option>
+<option value="246">New Visitor Schedule a Visit Follow-Up</option>
+<option value="204">JRY Parent Visit Interest Follow-Up</option>
+<option value="1">Altar Follow-Up</option>
+<option value="245">Altar Response Special Need</option>
+<option value="238">Youth Altar Notes</option>
+<option value="196">New Dream Team Prospect </option>
+<option value="279">Membership Update</option>
+<option value="248">Membership Covenant Received</option>
+<option value="249">Membership Covenant Follow-Up -CONFIDENTIAL</option>
+<option value="275">Returning to JRC</option>
+<option value="273">Event Registration Follow-Up</option>
+<option value="251">Dream Team Prospects: Youth</option>
+<option value="261">Dream Team Prospects: Parking</option>
+<option value="260">Dream Team Prospects: Hosting</option>
+<option value="262">Dream Team Prospects: Worship/Production</option>
+<option value="266">Dream Team Prospects: Discipleship</option>
+<option value="264">Dream Team Prospects: Cafe/Resource</option>
+<option value="267">Dream Team Prospects: Church/Community Care</option>
+<option value="265">Dream Team Prospects: Connections</option>
+<option value="263">Dream Team Prospects: Security/Medical</option>
+<option value="269">Dream Team Prospects: Online</option>
+<option value="259">Dream Team Prospects: JR Kids</option>
+<option value="268">Dream Team Prospects: Legacy</option>
+<option value="270">Dream Team Prospects: Additional Ministry</option>
+<option value="283">Expired Dream Team</option>
+<option value="189">Background Screening Communication</option>
+<option value="195">Data Team - Freedom Group Participant</option>
+<option value="209">Data Team - Profile Verification</option>
+<option value="287">Data Team - GrowTrack Verification</option>
+<option value="293">Data Team - Youth Parent Visit Verificaton</option>
+<option value="244">Security Check-In</option>
+<option value="271">INACTIVE - GrowTrack Call Blitz</option>
+<option value="254">DO NOT USE - Online New Visitor Follow-Up</option>
+<option value="274">DO NOT USE - Living Free Graduate</option>
+<option value="208">DO NOT USE - Miscellaneous Notes & Communication</option>
+<option value="235">DO NOT USE - New Visitor Follow-Up</option>
+<option value="222">DO NOT USE - Disapproved Worker</option>
+<option value="199">DO NOT USE - Prayer Follow-Up</option>
+<option value="236">DO NOT USE - Covid Care</option>
+</select></div><div class="form-group"><label for="assignedName" >Completed By *</label><input type="text" name="assignedName" placeholder="Search..." value="Nate Kean" id="" class="form-control assignedName" /><span class="help-block">Choose a name from the suggestion list.</span><input type="hidden" name="assignedUid" value="56297281" class="assignedUid" /></div><input type="hidden" value="98295709" name="uid" class="uid" /><div class="form-group"><label for="instructions" >Instructions</label><textarea id="instructions" name="instructions" class="form-control" style="min-height:100px;" ></textarea></div><div class="form-group"><label for="summary" >Summary *</label><textarea id="summary" name="summary" class="form-control" style="min-height:100px;" ></textarea></div><div class="form-group"><label for="date" >Date Completed *</label><input type="text" id="completedDate" name="date" value="07/14/2026" class="form-control"  /></div></div>
+                <div class="modal-footer">
+
+                <input type="submit" id="logInteractionSubmit" class="btn btn-success" value="Save" />
+                </div>
+                </form>
+            </div>
+            </div>
+        </div>
+
+ <style>
+ @media (min-width: 768px) {
+ #newUiModal .modal-dialog {
+ width: 768px;
+ }
+ }
+
+ .embed-container {
+ position: relative;
+ padding-bottom: 56.25%;
+ height: 0;
+ overflow: hidden;
+ max-width: 100%;
+ }
+
+ .embed-container iframe, .embed-container object, .embed-container embed {
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ }
+
+ .modalHelpIcon {
+ font-family: 'icons' !important;
+ }
+
+ .modalHelpIcon:before {
+ content: "\e90e";
+ }
+
+ #copyright {
+ display: none;
+ }
+ </style>
+
+  <ul id="user-profile-dropdown" class="dropdown-menu user-dd ">
+    <div class="arrow-up arrow-up-dd"></div>
+    <li>
+        <a href="/members/view/56297281" class="unity-color">
+            View Profile
+        </a>
+    </li>
+        <li>
+        <a href="/user/logout" class="unity-color">
+            Logout
+        </a>
+    </li>
+</ul>
+
+ 
+  <div id="react-billing"></div>
+
+ </body>
+</html>
