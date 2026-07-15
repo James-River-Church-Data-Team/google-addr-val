@@ -1,16 +1,17 @@
-export const PORT = process.env.PORT !== undefined
-	? parseInt(process.env.PORT)
-	: 10_000;
+export const PORT =
+	process.env.PORT !== undefined ? parseInt(process.env.PORT) : 10_000;
 
-// 50,000: I expect response bodies to be ~1kb each, so this should take about
-// up to 50MB of RAM.
-export const CACHE_COUNT = process.env.CACHE_COUNT !== undefined
-	? parseInt(process.env.CACHE_COUNT)
-	: 50_000;
+const avgResSize = 4_000; // 4KB
+const cacheSize = 50_000_000; // 50MB
+export const CACHE_COUNT =
+	process.env.CACHE_COUNT !== undefined
+		? parseInt(process.env.CACHE_COUNT)
+		: Math.round(cacheSize / avgResSize);
 
-export const ENABLE_METRICS = process.env.ENABLE_METRICS !== undefined
-	? Boolean(process.env.ENABLE_METRICS)
-	: false;
+export const ENABLE_METRICS =
+	process.env.ENABLE_METRICS !== undefined
+		? Boolean(process.env.ENABLE_METRICS)
+		: false;
 
 const errors: Error[] = [];
 export const ALLOWED_IPS: string[] = (() => {
@@ -27,14 +28,14 @@ export const ALLOWED_IPS: string[] = (() => {
 			errors.push(
 				new Error(
 					"Env var ALLOWED_IPS: JSON.parse() catastrophic failure"
-				)
+				),
 			);
 		}
 		return [];
 	}
 	if (!(arr instanceof Array)) {
-		errors.push(new Error(
-			"Env var ALLOWED_IPS must be a JSON array of strings")
+		errors.push(
+			new Error("Env var ALLOWED_IPS must be a JSON array of strings"),
 		);
 		return [];
 	}
@@ -43,49 +44,15 @@ export const ALLOWED_IPS: string[] = (() => {
 			errors.push(
 				new Error(
 					`Env var ALLOWED_IPS: entry at index ${i} is not a string`
-				)
+				),
 			);
 		}
 	}
 	return arr;
 })();
 
-function parseStringOrStringArrayEnvVar(name: string): string[] | null {
-	if (process.env[name] === undefined) {
-		errors.push(new Error(`Missing env var ${name}`));
-		return null;
-	}
-	let data: unknown = JSON.parse(process.env[name]);
-	if (
-		typeof data !== "object"
-		|| data === null
-	) {
-		errors.push(
-			new Error(`Env var ${name} must be a string or an array of strings`)
-		);
-		return null;
-	}
-	const array = (data instanceof Array) ? data : [data];
-	for (const el of array) {
-		if (typeof el !== "string") {
-			errors.push(
-				new Error(
-					`Env var ${name} must be a string or an array of strings`
-				)
-			);
-			return null;
-		}
-	}
-	return array;
-}
-
-const uspsClientIDs = parseStringOrStringArrayEnvVar("USPS_CLIENT_IDS");
-const uspsClientSecrets = parseStringOrStringArrayEnvVar("USPS_CLIENT_SECRETS");
-
-if (uspsClientIDs?.length !== uspsClientSecrets?.length) {
-	errors.push(
-		new Error("Env vars USPS_CLIENT_ID and USPS_CLIENT_SECRET must have the same length")
-	);
+if (process.env.GOOGLE_MAPS_KEY === undefined || process.env.GOOGLE_MAPS_KEY.length === 0) {
+	errors.push(new Error("Missing env var GOOGLE_MAPS_KEY"));
 }
 
 if (process.env.ALLOW_ORIGIN === undefined) {
@@ -98,7 +65,5 @@ if (errors.length > 0) {
 	throw up;
 }
 
-
-export const USPS_CLIENT_IDS     = uspsClientIDs!;
-export const USPS_CLIENT_SECRETS = uspsClientSecrets!;
-export const ALLOW_ORIGIN        = process.env.ALLOW_ORIGIN!;
+export const GOOGLE_MAPS_KEY = process.env.GOOGLE_MAPS_KEY!;
+export const ALLOW_ORIGIN = process.env.ALLOW_ORIGIN!;

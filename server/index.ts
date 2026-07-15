@@ -2,72 +2,67 @@ import express from "express";
 import val from "express-validator";
 import { backOff } from "exponential-backoff";
 import LRUMap_module from "lru_map";
-import { retryPolicy, ShouldRetry } from "./common.js";
-import { TokenHolder } from "./token-holder.js";
+import { retryPolicy } from "./common.js";
 import {
-	ALLOW_ORIGIN, ALLOWED_IPS, CACHE_COUNT, ENABLE_METRICS, PORT
+	ResFromGoogle as ResFromGoogleFull,
+	validateResFromGoogle,
+} from "./schema/index.js";
+import {
+	ALLOW_ORIGIN,
+	ALLOWED_IPS,
+	CACHE_COUNT,
+	ENABLE_METRICS,
+	GOOGLE_MAPS_KEY,
+	PORT,
 } from "./env.js";
 
 const { LRUMap } = LRUMap_module;
 
-interface USPSResBody {
-	address: {
-		streetAddress: string;
-		city: string;
-		state: string;
-		ZIPCode: string;
-		ZIPPlus4: string;
-	};
-	corrections: {
-		code: string;
-		text: string;
-	}[];
-	matches: {
-		code: string;
-		text: string;
-	}[];
-}
-
 const MINUTE = 60 * 1_000;
 
+type ResFromGoogle = {
+	result: Pick<
+		ResFromGoogleFull["result"],
+		"address" | "metadata" | "uspsData" | "verdict"
+	>;
+};
 
-function validateUspsResponse(uspsBody: unknown): uspsBody is USPSResBody {
-	return typeof uspsBody === "object"
-		&& uspsBody !== null
-		&& (
-			(
-				"address" in uspsBody
-				&& "corrections" in uspsBody
-				&& "matches" in uspsBody
-			) || (
-				"error" in uspsBody
-				&& typeof uspsBody.error === "object"
-				&& uspsBody.error !== null
-				&& "code" in uspsBody.error
-				&& "message" in uspsBody.error
-				&& "errors" in uspsBody.error
-			)
-		);
+const app = express();
+const cache = new LRUMap<string, ResFromGoogle>(CACHE_COUNT);
+
+const mapsHits: Date[] = [];
+
+const apiURL = `https://addressvalidation.googleapis.com/v1:validateAddress?key=${GOOGLE_MAPS_KEY}`;
+
+interface AddressQuery {
+	addressLine: string;
+	city: string;
+	state: string;
+	zip?: string;
+	country?: string;
 }
 
 
-const app = express();
-const cache = new LRUMap<string, USPSResBody>(CACHE_COUNT);
-const tokenHolder = new TokenHolder();
+function cap(arr: any[], now: Date): void {
+	// Remove hits older than one hour
+	while (
+		mapsHits.length > 0 &&
+		now.getTime() - mapsHits[0].getTime() > MINUTE * 60
+	) {
+		mapsHits.shift();
+	}
+}
 
-const uspsHits: Date[] = [];
 
-
-app.get("/",
+app.get(
+	"/",
 	// Firewall
 	(req, _, next) => {
 		console.log(`Request from ${req.socket.remoteAddress}`);
 		if (
-			req.socket.remoteAddress === undefined
-			|| (
-				ALLOWED_IPS.length > 0
-				&& !ALLOWED_IPS.includes(req.socket.remoteAddress)
-			)
+			req.socket.remoteAddress === undefined ||
+			(ALLOWED_IPS.length > 0 &&
+				!ALLOWED_IPS.includes(req.socket.remoteAddress))
 		) {
 			console.log(" ** Rejected");
 			return;
@@ -96,9 +91,9 @@ app.get("/",
 	},
 
 	// Validate query params
-	val.query("streetAddress").notEmpty().isString(),
-	val.query("city").notEmpty().isString(),
-	val.query("state").notEmpty().isString(),
+	val.query("addressLine").notEmpty(),
+	val.query("city").notEmpty(),
+	val.query("state").notEmpty(),
 	(req, res, next) => {
 		const err = val.validationResult(req);
 		if (!err.isEmpty()) {
@@ -111,7 +106,12 @@ app.get("/",
 
 	async (req, res) => {
 		// Serialize query for our own purposes
-		const queryString = new URLSearchParams(req.query).toString();
+		const query = req.query as AddressQuery;
+		const queryString = JSON.stringify({
+			streetAddress: query.addressLine,
+			city: query.city,
+			state: query.state,
+		});
 
 		// Short-circuit from cache
 		const cachedResponse = cache.get(queryString);
@@ -122,74 +122,90 @@ app.get("/",
 			console.log(" ** ✔ Resent cached response");
 			return;
 		}
-		console.log(" ** Cache miss; requesting from USPS");
+		console.log(" ** Cache miss; requesting from Google Maps");
 
-		// Forward the request to USPS
-		const uspsRes = await backOff(async () => {
-			const token = await tokenHolder.fetch(req);
-			const response = await fetch(
-				`https://apis.usps.com/addresses/v3/address?${queryString}`, {
-					headers: {
-						"Authorization": `Bearer ${token.data}`,
-						"Accept": "application/json",
-					},
-				},
-			);
-			if (response.status === 401) {  // Unauthorized
-				console.warn(" ** USPS: Received Unauthorized");
-				tokenHolder.invalidate(token.id);
-				throw new ShouldRetry();
-			}
-			return response;
-		}, { retry: retryPolicy(req) });
+		// Forward the request to Google Maps
+		const mapsRes = await backOff(
+			async () => {
+				const addressLines = [
+					query.addressLine,
+					query.city,
+					query.state,
+				];
+				if (query.zip !== undefined) addressLines.push(query.zip);
+				const response = await fetch(apiURL, {
+					method: "POST",
+					body: JSON.stringify({
+						address: {
+							regionCode: query.country ?? "US",
+							addressLines: addressLines,
+						},
+					}),
+				});
+				if (response.status === 401) {
+					// Unauthorized
+					throw new Error(" ** Google Maps: Received Unauthorized");
+				}
+				return response;
+			},
+			{ retry: retryPolicy(req) },
+		);
 
-		// Parse the response from USPS
-		const uspsBody = await uspsRes.json();
-		console.debug(uspsBody);
+		// Parse the response from Google Maps
+		const mapsBodyFull = await mapsRes.json();
+		console.debug(mapsBodyFull);
 
-		// Make sure the USPS response looks as we expect
-		if (!validateUspsResponse(uspsBody)) {
-			console.error(" ** Unrecognized response from USPS");
-			res.sendStatus(502);  // Bad Gateway
+		// Make sure the Google Maps response looks as we expect
+		const isValid = validateResFromGoogle(mapsBodyFull);
+		if (!isValid) {
+			console.error(" ** Unrecognized response from Google Maps");
+			console.debug(validateResFromGoogle.errors);
+			res.sendStatus(502); // Bad Gateway
 			return;
 		}
 
-		// Cache the USPS response if 2xx or 400
+		// Pick only the parts of the (kind of big) response that the client is
+		// going to need
+		// TODO: that
+		const mapsBody: ResFromGoogle = {
+			result: {
+				address: mapsBodyFull.result.address,
+				metadata: mapsBodyFull.result.metadata,
+				uspsData: mapsBodyFull.result.uspsData,
+				verdict: mapsBodyFull.result.verdict,
+			},
+		};
+		console.debug(mapsBody);
+
+		// Cache the Google Maps response if 2xx or 400
 		if (
-			uspsRes.status >= 200 && uspsRes.status < 300
+			(mapsRes.status >= 200 && mapsRes.status < 300) ||
 			// If an address is invalid, it's not going to become valid in
 			// two hours
-			|| uspsRes.status === 400
+			mapsRes.status === 400
 		) {
-			cache.set(queryString, uspsBody);
+			cache.set(queryString, mapsBody);
 			console.log(" ** Stored to cache");
 		} else {
 			console.log(" ** Response was not 2xx or 400; not caching");
 		}
 
-		// Respond back to the user with USPS's response
-		res.json(uspsBody);
+		// Respond back to the user with Google Maps's response
+		res.json(mapsBody);
 		console.log(" ** ✔ Sent response");
 
 		// Metrics logging
 		const now = new Date();
-		uspsHits.push(now);
-		// Remove hits older than one hour
-		while (
-			uspsHits.length > 0
-			&& now.getTime() - uspsHits[0].getTime() > MINUTE * 60
-		) {
-			uspsHits.shift();
-		}
+		mapsHits.push(now);
+		cap(mapsHits, now);
 	},
 );
 
-
 if (ENABLE_METRICS) {
 	setInterval(() => {
-		console.log(`USPS requests per hour: ${uspsHits.length}`);
+		cap(mapsHits, new Date());
+		console.log(`Google Maps requests per hour: ${mapsHits.length}`);
 	}, MINUTE * 15);
 }
-
 
 app.listen(PORT, "0.0.0.0", () => console.log(`Listening on port ${PORT}`));
