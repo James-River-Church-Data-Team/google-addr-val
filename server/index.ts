@@ -20,19 +20,19 @@ const { LRUMap } = LRUMap_module;
 
 const MINUTE = 60 * 1_000;
 
-type ResFromGoogle = {
-	result: Pick<
-		ResFromGoogleFull["result"],
-		"address" | "metadata" | "uspsData" | "verdict"
-	>;
-};
+type ResFromGoogle = Pick<
+	ResFromGoogleFull["result"],
+	"address" | "metadata" | "uspsData" | "verdict"
+>;
 
 const app = express();
 const cache = new LRUMap<string, ResFromGoogle>(CACHE_COUNT);
 
 const mapsHits: Date[] = [];
 
-const apiURL = `https://addressvalidation.googleapis.com/v1:validateAddress?key=${GOOGLE_MAPS_KEY}`;
+const apiURL =
+	"https://addressvalidation.googleapis.com/" +
+	`v1:validateAddress?key=${GOOGLE_MAPS_KEY}`;
 
 interface AddressQuery {
 	addressLine: string;
@@ -41,7 +41,6 @@ interface AddressQuery {
 	zip?: string;
 	country?: string;
 }
-
 
 function cap(arr: any[], now: Date): void {
 	// Remove hits older than one hour
@@ -52,7 +51,6 @@ function cap(arr: any[], now: Date): void {
 		mapsHits.shift();
 	}
 }
-
 
 app.get(
 	"/",
@@ -168,12 +166,10 @@ app.get(
 		// going to need
 		// TODO: that
 		const mapsBody: ResFromGoogle = {
-			result: {
-				address: mapsBodyFull.result.address,
-				metadata: mapsBodyFull.result.metadata,
-				uspsData: mapsBodyFull.result.uspsData,
-				verdict: mapsBodyFull.result.verdict,
-			},
+			address: mapsBodyFull.result.address,
+			metadata: mapsBodyFull.result.metadata,
+			uspsData: mapsBodyFull.result.uspsData,
+			verdict: mapsBodyFull.result.verdict,
 		};
 		console.debug(mapsBody);
 
