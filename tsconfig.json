@@ -1,28 +1,25 @@
 {
 	"compilerOptions": {
+		"composite": true,
 		"module": "NodeNext",
 		"moduleResolution": "NodeNext",
 		"target": "ESNext",
-		"lib": [
-			"ESNext",
-		],
-		"outDir": "./dist",
-		"rootDir": "./src",
-		"esModuleInterop": true,
-		"skipLibCheck": true,
-		"resolveJsonModule": true,
+		"rootDir": "src",
+		"outDir": "dist",
 		"declaration": true,
 		"declarationMap": true,
 		"sourceMap": true,
 		"noImplicitAny": true,
 		"strict": true,
-		"forceConsistentCasingInFileNames": true,
+		"forceConsistentCasingInFileNames": true
 	},
-	"include": [
-		"src/*.ts",
-	],
+	"include": [],
 	"exclude": [
 		"node_modules",
 		"dist",
-	]
+	],
+	"references": [
+		{ "path": "src/client" },
+		{ "path": "src/server" },
+	],
 }
