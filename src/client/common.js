@@ -296,9 +296,11 @@ class Validator {
 		if (cached !== null) {
 			this.#lastResult = cached;
 			indicator.onValidationResult(cached);
-			console.debug(` ** Retrieved from cache: ${JSON.stringify(cached)}`);
+			console.debug(
+				` ** Retrieved from cache: ${JSON.stringify(cached)}`,
+			);
 			return;
-		};
+		}
 
 		const result = await this.#validate(address);
 		this.#abortController = null;
@@ -314,7 +316,7 @@ class Validator {
 	 * @returns {Promise<ValResult | typeof Validator.ValidateCode.CANCELLED>}
 	 */
 	async #validate(address) {
-		const query = {...address};
+		const query = { ...address };
 
 		const earlyResult = Validator.#clientSideChecks(address);
 		if (earlyResult !== null) return earlyResult;
@@ -336,7 +338,7 @@ class Validator {
 			response = await fetch(
 				`${Validator.#API_ROOT}/?${new URLSearchParams(query)}`, {
 					signal: this.#abortController.signal,
-				}
+				},
 			);
 		} catch (err) {
 			if (err instanceof DOMException && err.name === "AbortError") {
@@ -366,10 +368,8 @@ class Validator {
 		const prevBackoffDateStr = window.localStorage.getItem("jrc retry");
 		if (prevBackoffDateStr === null) return;
 		const prevBackoffDate = new Date(prevBackoffDateStr);
-		const prelimBackoffMS = (
-			prevBackoffDate.getMilliseconds()
-			- (new Date().getMilliseconds())
-		);
+		const prelimBackoffMS =
+			prevBackoffDate.getMilliseconds() - new Date().getMilliseconds();
 		await delay(prelimBackoffMS);
 		window.localStorage.removeItem("jrc retry");
 	}
@@ -507,7 +507,7 @@ class Validator {
 		}
 		switch (correctionCount) {
 			case 0:
-				return { code: Validator.Code.MATCH, address: canon};
+				return { code: Validator.Code.MATCH, address: canon };
 			case 1:
 				if (code === "32") {
 					// "Missing or incorrect apartment number"
@@ -624,7 +624,7 @@ class Validator {
 	static async #retry(callback) {
 		const timeoutDate = new Date();
 		timeoutDate.setMilliseconds(
-			timeoutDate.getMilliseconds() + Validator.#backoff
+			timeoutDate.getMilliseconds() + Validator.#backoff,
 		);
 		window.localStorage.setItem("jrc retry", timeoutDate.toISOString());
 		await delay(Validator.#backoff);
@@ -694,10 +694,9 @@ class Indicator {
 			case Validator.Code.CORRECTION: {
 				this.#setIcon("fa-exclamation");
 				const s = result.correctionCount > 1 ? "s" : "";
-				tooltipContent = (
-					`Google Maps&thinsp;—&thinsp;Correction${s} suggested:<br>`
-					+ `${result.addrHTML}`
-				);
+				tooltipContent =
+					`Google Maps&thinsp;—&thinsp;Correction${s} suggested:<br>` +
+					`${result.addrHTML}`;
 				if (result.note !== null) {
 					tooltipContent += `<br>${result.note}`;
 				}
@@ -706,14 +705,12 @@ class Indicator {
 			}
 			case Validator.Code.WARNING:
 				this.#setIcon("fa-exclamation");
-				tooltipContent =
-					`Google Maps&thinsp;—&thinsp;Warning:<br>${result.note}`;
+				tooltipContent = `Google Maps&thinsp;—&thinsp;Warning:<br>${result.note}`;
 				break;
 			case Validator.Code.NOT_FOUND:
 				this.#setIcon("fa-times");
-				tooltipContent = (
-					"Google Maps&thinsp;—&thinsp;Address not found"
-				);
+				tooltipContent =
+					"Google Maps&thinsp;—&thinsp;Address not found";
 				break;
 			case Validator.Code.FOREIGN:
 				this.#setIcon("fa-circle");
@@ -742,17 +739,15 @@ class Indicator {
 				break;
 			case Validator.Code.MARKED_INVALID:
 				this.#setIcon("fa-circle");
-				tooltipContent = (
-					"Google Maps validation skipped: Address Validation flag is "
-					+ 'set to "INVALID ADDRESS"'
-				);
+				tooltipContent =
+					"Google Maps validation skipped: Address Validation flag is " +
+					'set to "INVALID ADDRESS"';
 				break;
 			case Validator.Code.RATE_LIMITED:
 				this.#setIcon("fa-times");
-				tooltipContent = (
-					"TEMPORARY FAILURE: exceeded service's rate limit. Please "
-					+ "try again later."
-				);
+				tooltipContent =
+					"TEMPORARY FAILURE: exceeded service's rate limit. Please " +
+					"try again later.";
 				break;
 			default:
 				this.#setIcon("fa-times");
