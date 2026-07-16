@@ -1,0 +1,171 @@
+/**
+ * https://developers.google.com/maps/documentation/address-validation/reference/rest/v1/TopLevel/validateAddress
+ */
+
+export type Granularity =
+	| "GRANULARITY_UNSPECIFIED"
+	| "SUB_PREMISE"
+	| "PREMISE"
+	| "PREMISE_PROXIMITY"
+	| "BLOCK"
+	| "ROUTE"
+	| "OTHER";
+
+export type PossibleNextAction =
+	| "POSSIBLE_NEXT_ACTION_UNSPECIFIED"
+	| "FIX"
+	| "CONFIRM_ADD_SUBPREMISES"
+	| "CONFIRM"
+	| "ACCEPT";
+
+export type ConfirmationLevel =
+	| "CONFIRMATION_LEVEL_UNSPECIFIED"
+	| "CONFIRMED"
+	| "UNCONFIRMED_BUT_PLAUSIBLE"
+	| "UNCONFIRMED_AND_SUSPICIOUS";
+
+export type ComponentName = {
+	text: string;
+	languageCode?: string;
+};
+
+export type AddressComponent = {
+	componentName: ComponentName;
+	componentType: string;
+	confirmationLevel: ConfirmationLevel;
+	inferred?: boolean;
+	spellCorrected?: boolean;
+	replaced?: boolean;
+	unexpected?: boolean;
+};
+
+export type Verdict = {
+	inputGranularity: Granularity;
+	validationGranularity: Granularity;
+	geocodeGranularity: Granularity;
+	addressComplete?: boolean;
+	hasInferredComponents?: boolean;
+	possibleNextAction: PossibleNextAction;
+};
+
+export type AddressResult = {
+	formattedAddress: string;
+	postalAddress: PostalAddress;
+	addressComponents: AddressComponent[];
+	missingComponentTypes?: string[];
+	unconfirmedComponentTypes?: string[];
+	unresolvedTokens?: string[];
+};
+
+export type AddressMetadata = {
+	business?: boolean;
+	residential?: boolean;
+	poBox?: boolean;
+};
+
+export type USPSAddress = {
+	firstAddressLine: string;
+	cityStateZipAddressLine: string;
+	city: string;
+	state: string;
+	zipCode: string;
+	zipCodeExtension: string;
+};
+
+export type EvilBool = "Y" | "N";
+export type CarrierRoute = "C" | "R" | "H" | "B" | "G";
+export type EnhancedDeliveryCode = EvilBool | "S" | "D" | "R";
+export type NoStatReasonCode = 1 | 2 | 3 | 4 | 5 | 6;
+
+export type USPSData = {
+	standardizedAddress: USPSAddress;
+	deliveryPointCode: string;
+	deliveryPointCheckDigit: string;
+	dpvConfirmation: string;
+	dpvFootnote: string;
+	dpvCmra: string;
+	dpvVacant: string;
+	dpvNoStat: string;
+	carrierRoute: CarrierRoute;
+	carrierRouteIndicator: string;
+	postOfficeCity: string;
+	postOfficeState: string;
+	fipsCountyCode: string;
+	county: string;
+	elotNumber: string;
+	elotFlag: string;
+	addressRecordType: string;
+	dpvNoStatReasonCode?: NoStatReasonCode;
+	dpvDrop: EvilBool;
+	dpvThrowback: EvilBool;
+	dpvNonDeliveryDays: EvilBool;
+	dpvNoSecureLocation: EvilBool;
+	dpvPbsa: EvilBool;
+	dpvDoorNotAccessible: EvilBool;
+	dpvEnhancedDeliveryCode: EnhancedDeliveryCode;
+	dpvNonDeliveryDaysValues?: number;
+	pmbDesignator?: string;
+	pmbNumber?: string;
+	cassProcessed?: boolean;
+	defaultAddress?: string;
+	errorMessage?: string;
+};
+
+export type Geocode = {
+	location: {
+		latitude: number;
+		longitude: number;
+	};
+	plusCode: {
+		globalCode: string;
+	};
+	bounds: {
+		low: {
+			latitude: number;
+			longitude: number;
+		};
+		high: {
+			latitude: number;
+			longitude: number;
+		};
+	};
+	featureSizeMeters: number;
+	placeId: string;
+	placeTypes: string[];
+	[k: string]: unknown;
+};
+
+export type PostalAddress = {
+	regionCode: string;
+	postalCode: string;
+	sortingCode: string;
+	administrativeArea: string;
+	locality: string;
+	sublocality: string;
+	addressLines: string[];
+};
+
+
+type OptionalExcept<T, K extends keyof T> = Partial<T> & Required<Pick<T, K>>;
+
+
+export type ValidateAddressRequest = {
+	address: OptionalExcept<PostalAddress, "addressLines">;
+	previousResponseId?: string;
+	enableUspsCass?: boolean;
+	languageOptions?: {
+		returnEnglishLatinAddress: boolean;
+	};
+	sessionToken?: string;
+};
+
+export type ValidateAddressResponse = {
+	result: {
+		verdict: Verdict;
+		address: AddressResult;
+		geocode: Geocode;
+		metadata: AddressMetadata;
+		uspsData: USPSData;
+	};
+	responseId: string;
+};
