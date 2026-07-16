@@ -14,6 +14,7 @@
 // @ts-check
 
 
+const DEBUG_STRICT_VERDICTS = true;
 const DEBUG_ENABLE_CACHE = false;
 
 
@@ -432,7 +433,47 @@ class Validator {
 	}
 
 	/**
-	 * @param {Readonly<any>} json
+	 * @param {unknown} a
+	 * @param {unknown} b
+	 * @returns {boolean}
+	 */
+	static #deepCompare(a, b) {
+		// Handle identical references and identical primitive values
+		if (a === b) return true;
+
+		// Handle null values and non-object types safely
+		if (
+			a === null || b === null
+			|| typeof a !== 'object' || typeof b !== 'object'
+		) {
+			return false;
+		}
+
+		// Get enumerable property keys for both targets
+		const keysA = Object.keys(a);
+		const keysB = Object.keys(b);
+
+		const recordA = /** @type {Record<string, unknown>} */ (a);
+		const recordB = /** @type {Record<string, unknown>} */ (b);
+
+		// Return false if property counts diverge
+		if (keysA.length !== keysB.length) return false;
+
+		// Ensure every key exists in both objects and evaluate nested content
+		for (const key of keysA) {
+			if (
+				!keysB.includes(key)
+				|| !Validator.#deepCompare(recordA[key], recordB[key])
+			) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * @param {Readonly<import("../server").ResToClient>} json
 	 * @param {Readonly<Address>} query
 	 * @param {Readonly<Partial<Address>>} patch
 	 * @returns {ValResult}
@@ -440,41 +481,139 @@ class Validator {
 	static #makeCorrectionResult(json, query, patch) {
 		let note = "";
 		let correctionCount = 0;
-		const code = json.corrections[0]?.code || json.matches[0]?.code;
-		switch (code) {
-			case "31":
+
+		if (DEBUG_STRICT_VERDICTS) {
+			console.debug("Verdict:", json.verdict);
+			const knownVerdicts = [
+				{
+					addressComplete: true,
+					geocodeGranularity: 'PREMISE',
+					hasUnconfirmedComponents: true,
+					inputGranularity: 'SUB_PREMISE',
+					possibleNextAction: 'ACCEPT',
+					validationGranularity: 'PREMISE',
+				}, {
+					addressComplete: true,
+					geocodeGranularity: "PREMISE",
+					inputGranularity: "SUB_PREMISE",
+					possibleNextAction: "ACCEPT",
+					validationGranularity: "SUB_PREMISE",
+				}, {
+					addressComplete: true,
+					geocodeGranularity: "PREMISE",
+					hasReplacedComponents: true,
+					inputGranularity: "PREMISE",
+					possibleNextAction: "CONFIRM",
+					validationGranularity: "PREMISE",
+				}, {
+					addressComplete: true,
+					geocodeGranularity: "PREMISE",
+					hasInferredComponents: true,
+					inputGranularity: "PREMISE",
+					possibleNextAction: "ACCEPT",
+					validationGranularity: "PREMISE",
+				}, {
+					addressComplete: true,
+					geocodeGranularity: "PREMISE",
+					inputGranularity: "PREMISE",
+					possibleNextAction: "ACCEPT",
+					validationGranularity: "PREMISE",
+				}, {
+					addressComplete: true,
+					geocodeGranularity: "ROUTE",
+					hasUnconfirmedComponents: true,
+					inputGranularity: "PREMISE",
+					possibleNextAction: "ACCEPT",
+					validationGranularity: "ROUTE",
+				}, {
+					addressComplete: true,
+					geocodeGranularity: "OTHER",
+					hasUnconfirmedComponents: true,
+					inputGranularity: "PREMISE",
+					possibleNextAction: "FIX",
+					validationGranularity: "OTHER",
+				},
+			];
+			let isKnown = false;
+			for (const knownVerdict of knownVerdicts) {
+				if (Validator.#deepCompare(knownVerdict, json.verdict)) {
+					isKnown = true;
+					break;
+				}
+			}
+			if (!isKnown) {
+				console.debug("⚠️ Unrecognized");
+				return {
+					code: Validator.Code.NOT_IMPL,
+					note: "Unrecognized verdict",
+				};
+			}
+		}
+
+		let missingAptNo = false;
+		switch (json.verdict.possibleNextAction) {
+			case "ACCEPT":
+			case "CONFIRM":
 				break;
-			case "32":
-				note = "Missing or incorrectly-formatted apartment, suite, or "
-				     + "box number.";
+			case "CONFIRM_ADD_SUBPREMISES":
+				note =
+					"Missing or incorrectly-formatted apartment, suite, or " +
+					"box number.";
 				correctionCount++;
+				missingAptNo = true;
 				break;
-			case "22":
-				note = json.corrections[0].text;
-				correctionCount++;
-				break;
+			case "FIX":
+				return { code: Validator.Code.NOT_FOUND };
 			default:
 				return {
 					code: Validator.Code.NOT_IMPL,
-					note: `Status code ${code} not implemented`,
+					note: `possibleNextAction ${json.verdict.possibleNextAction} not implemented`,
 				};
 		}
-		if (json.address.addressLine.endsWith(json.address.secondaryAddress)) {
-			// Sometimes Address Line 1 will include Address Line 2.
-			// If that happens, we have to make sure not to output
-			// Address Line 2 twice.
-			json.address.secondaryAddress = "";
+
+		switch (json.verdict.validationGranularity) {
+			case "PREMISE":
+			case "SUB_PREMISE":
+				break;
+			case "ROUTE":
+				return { code: Validator.Code.NOT_FOUND };
+			default:
+				return {
+					code: Validator.Code.NOT_IMPL,
+					note: `possibleNextAction ${json.verdict.possibleNextAction} not implemented`,
+				};
 		}
+		
+		// Remove bogus apartment numbers
+		const canonAddressLines = [...json.address.postalAddress.addressLines];
+		if (json.address.unconfirmedComponentTypes?.includes("subpremise")) {
+			correctionCount++;
+			if (json.address.postalAddress.addressLines.length === 1) {
+				for (const component of json.address.addressComponents) {
+					if (component.componentType === "subpremise") {
+						canonAddressLines[0] = json.address.postalAddress
+							.addressLines[0].replace(
+								" " + component.componentName.text,
+								"",
+							);
+						break;
+					}
+				}
+			} else {
+				canonAddressLines.pop();
+			}
+		}
+
 		/** @type {Readonly<Address>} */
 		const canon = {
-			addressLine: toTitleCase(
-				`${json.address.addressLine} ${json.address.secondaryAddress}`
-			).trim(),
-			city: toTitleCase(json.address.city),
-			state: json.address.state,
-			// Plus-Four should be blank if missing apt number
-			zip: code === "32" ? json.address.zip : json.address.zip.split("-")[0],
-			country: json.address.country,
+			addressLine: canonAddressLines.join(" "),
+			city: json.address.postalAddress.locality,
+			state: json.address.postalAddress.administrativeArea,
+			// We omit the Plus-Four on addresses with missing apt numbers.
+			zip: missingAptNo
+				? json.uspsData.standardizedAddress.zipCode + "-"
+				: json.address.postalAddress.postalCode,
+			country: json.address.postalAddress.regionCode,
 		};
 		let addrHTML = "";
 		if (
@@ -512,8 +651,7 @@ class Validator {
 			case 0:
 				return { code: Validator.Code.MATCH, address: canon };
 			case 1:
-				if (code === "32") {
-					// "Missing or incorrect apartment number"
+				if (missingAptNo) {
 					return { code: Validator.Code.WARNING, note };
 				}
 			// [explicit fallthrough]
