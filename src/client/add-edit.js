@@ -112,6 +112,9 @@ class AddEditPageController {
 	 * @returns {HTMLSelectElement}
 	 */
 	#getFlagSelect() {
+		// Workaround for issue in TypeScript:
+		// https://github.com/microsoft/TypeScript/issues/27387#issuecomment-1925609832
+		/** @type {ReturnType<typeof tryQuerySelector<HTMLSelectElement>> | undefined} */
 		let select;
 		for (const formGroup of document.querySelectorAll(".form-group")) {
 			if (
@@ -121,12 +124,11 @@ class AddEditPageController {
 				continue;
 			}
 			// Would pass HTMLSelectElement as a type parameter here if JSDoc
-			// allowed it -- microsoft/TypeScript#27387
+			// allowed it (microsoft/TypeScript#27387)
 			select = tryQuerySelector(formGroup, "select");
 			select.addEventListener("change", this.#processQuery.bind(this));
 		}
 		if (select === undefined) throw new Error("It's over");
-		// @ts-ignore -- ignoring a type error caused by the above shortfall
 		return select;
 	}
 
