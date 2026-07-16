@@ -298,7 +298,6 @@ class AddEditPageController {
 
 
 (async () => {
-	console.log("Google Maps Address Validator");
 	new AddEditPageController(
 		"1",
 		".address-left-col",

@@ -144,8 +144,6 @@
 	}
 
 
-	console.log("Google Maps Address Validator");
-
 	/** @type {Element | undefined} */
 	let addressPanel;
 	try {

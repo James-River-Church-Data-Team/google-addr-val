@@ -766,7 +766,6 @@ class Indicator {
 	 * @param  {...string} classNames
 	 */
 	#setIcon(...classNames) {
-		console.debug(classNames);
 		this.#icon.classList.remove(
 			"fa-spinner-third", "fa-spin",
 			"fa-check",
