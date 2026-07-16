@@ -1,12 +1,10 @@
+import type { ValidateAddressResponse } from "../types.js";
+
 import express from "express";
 import val from "express-validator";
 import { backOff } from "exponential-backoff";
 import LRUMap_module from "lru_map";
 import { retryPolicy } from "./common.js";
-import {
-	ResFromGoogle as ResFromGoogleFull,
-	validateResFromGoogle,
-} from "./schema/index.js";
 import {
 	ALLOW_ORIGIN,
 	ALLOWED_IPS,
@@ -20,13 +18,13 @@ const { LRUMap } = LRUMap_module;
 
 const MINUTE = 60 * 1_000;
 
-type ResFromGoogle = Pick<
-	ResFromGoogleFull["result"],
+export type ResToClient = Pick<
+	ValidateAddressResponse["result"],
 	"address" | "metadata" | "uspsData" | "verdict"
 >;
 
 const app = express();
-const cache = new LRUMap<string, ResFromGoogle>(CACHE_COUNT);
+const cache = new LRUMap<string, ResToClient>(CACHE_COUNT);
 
 const mapsHits: Date[] = [];
 
@@ -44,10 +42,7 @@ interface AddressQuery {
 
 function cap(arr: Date[], now: Date): void {
 	// Remove hits older than one hour
-	while (
-		arr.length > 0 &&
-		now.getTime() - arr[0].getTime() > MINUTE * 60
-	) {
+	while (arr.length > 0 && now.getTime() - arr[0].getTime() > MINUTE * 60) {
 		arr.shift();
 	}
 }
@@ -102,7 +97,7 @@ app.get(
 		next();
 	},
 
-	async (req, res) => {
+	async (req, res, next) => {
 		// Serialize query for our own purposes
 		const query = req.query as AddressQuery;
 		const queryString = JSON.stringify({
@@ -149,29 +144,26 @@ app.get(
 			{ retry: retryPolicy(req) },
 		);
 
-		// Parse the response from Google Maps
-		const mapsBodyFull = await mapsRes.json();
+		// Parse the response from Google Maps.
+		// And we're going to trust Google here to give us the data structure
+		// the documentation says they will
+		const mapsBodyFull = await mapsRes.json() as ValidateAddressResponse;
 		console.debug(mapsBodyFull);
-
-		// Make sure the Google Maps response looks as we expect
-		const isValid = validateResFromGoogle(mapsBodyFull);
-		if (!isValid) {
-			console.error(" ** Unrecognized response from Google Maps");
-			console.debug(validateResFromGoogle.errors);
-			res.sendStatus(502); // Bad Gateway
-			return;
-		}
 
 		// Pick only the parts of the (kind of big) response that the client is
 		// going to need
 		// TODO: that
-		const mapsBody: ResFromGoogle = {
+		const mapsBody: ResToClient = {
 			address: mapsBodyFull.result.address,
 			metadata: mapsBodyFull.result.metadata,
 			uspsData: mapsBodyFull.result.uspsData,
 			verdict: mapsBodyFull.result.verdict,
 		};
 		console.debug(mapsBody);
+
+		// Respond back to the user with Google Maps's response
+		res.json(mapsBody);
+		console.log(" ** ✔ Sent response");
 
 		// Cache the Google Maps response if 2xx or 400
 		if (
@@ -186,15 +178,16 @@ app.get(
 			console.log(" ** Response was not 2xx or 400; not caching");
 		}
 
-		// Respond back to the user with Google Maps's response
-		res.json(mapsBody);
-		console.log(" ** ✔ Sent response");
+		next();
+	},
 
+	(_, __, next) => {
 		// Metrics logging
 		const now = new Date();
 		mapsHits.push(now);
 		cap(mapsHits, now);
-	},
+		next();
+	}
 );
 
 if (ENABLE_METRICS) {
