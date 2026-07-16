@@ -13,6 +13,10 @@
 
 // @ts-check
 
+
+const DEBUG_ENABLE_CACHE = false;
+
+
 document.head.insertAdjacentHTML("beforeend", `
 	<style id="jrc-address-validator-css">
 		.address-panel > .panel-heading {
@@ -589,6 +593,11 @@ class Validator {
 	 * @returns {ValResult?}
 	 */
 	static #getFromCache(address) {
+		if (!DEBUG_ENABLE_CACHE) {
+			console.debug(" ** Get: cache is disabled");
+			return null;
+		}
+
 		const key = Validator.#serializeAddress(address);
 		const value = window.localStorage.getItem(key);
 		if (value === null) {
@@ -605,6 +614,10 @@ class Validator {
 	 * @returns {void}
 	 */
 	static #sendToCache(address, result) {
+		if (!DEBUG_ENABLE_CACHE) {
+			console.debug(" ** Set: cache is disabled");
+			return;
+		}
 		if (
 			result.code === Validator.Code.PROG_ERROR
 			|| result.code === Validator.Code.NOT_IMPL
