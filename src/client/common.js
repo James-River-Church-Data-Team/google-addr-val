@@ -689,13 +689,13 @@ class Indicator {
 				break;
 			case Validator.Code.MATCH:
 				this.#setIcon("fa-check");
-				tooltipContent = "Google Maps&thinsp;—&thinsp;Verified valid";
+				tooltipContent = "Verified valid";
 				break;
 			case Validator.Code.CORRECTION: {
 				this.#setIcon("fa-exclamation");
 				const s = result.correctionCount > 1 ? "s" : "";
 				tooltipContent =
-					`Google Maps&thinsp;—&thinsp;Correction${s} suggested:<br>` +
+					`Correction${s} suggested:<br>` +
 					`${result.addrHTML}`;
 				if (result.note !== null) {
 					tooltipContent += `<br>${result.note}`;
@@ -705,17 +705,17 @@ class Indicator {
 			}
 			case Validator.Code.WARNING:
 				this.#setIcon("fa-exclamation");
-				tooltipContent = `Google Maps&thinsp;—&thinsp;Warning:<br>${result.note}`;
+				tooltipContent = `Warning:<br>${result.note}`;
 				break;
 			case Validator.Code.NOT_FOUND:
 				this.#setIcon("fa-times");
 				tooltipContent =
-					"Google Maps&thinsp;—&thinsp;Address not found";
+					"Address not found";
 				break;
 			case Validator.Code.FOREIGN:
 				this.#setIcon("fa-circle");
 				tooltipContent =
-					"Google Maps validation skipped: incompatible country";
+					"Validation skipped: incompatible country";
 				break;
 			case Validator.Code.EMPTY:
 				this.#setIcon("fa-circle");
@@ -723,7 +723,7 @@ class Indicator {
 				break;
 			case Validator.Code.VAL_ERROR:
 				this.#setIcon("fa-times");
-				tooltipContent = `Google Maps&thinsp;—&thinsp;${result.note}`;
+				tooltipContent = result.note;
 				break;
 			case Validator.Code.PROG_ERROR:
 				this.#setIcon("fa-times");
@@ -740,14 +740,14 @@ class Indicator {
 			case Validator.Code.MARKED_INVALID:
 				this.#setIcon("fa-circle");
 				tooltipContent =
-					"Google Maps validation skipped: Address Validation flag is " +
+					"Validation skipped: Address Validation flag is " +
 					'set to "INVALID ADDRESS"';
 				break;
 			case Validator.Code.RATE_LIMITED:
 				this.#setIcon("fa-times");
 				tooltipContent =
-					"TEMPORARY FAILURE: exceeded service's rate limit. Please " +
-					"try again later.";
+					"TEMPORARY FAILURE: exceeded service's rate limit. " +
+					"Please try again later.";
 				break;
 			default:
 				this.#setIcon("fa-times");
@@ -755,7 +755,34 @@ class Indicator {
 				console.error("Unexpected result code in:", result);
 				break;
 		}
-		this.button.setAttribute("data-original-title", tooltipContent);
+		const mapsIconHTML = `
+			<span
+				style="
+					position: relative;
+					overflow: hidden;
+					width: 12px;
+					display: inline-block;
+					line-height: 1;
+					margin-bottom: -1px;
+					border-radius: 50%;
+				"
+				><i
+					class="fal fa-search-location"
+					style="opacity: 0;"
+				></i
+				><i
+					class="fal fa-search-location"
+					style="
+						position: absolute;
+						left: -6px;
+						top: -4px;
+						font-size: 23pt;
+						font-weight: unset;
+					"
+				></i
+			></span>&nbsp;
+		`;
+		this.button.setAttribute("data-original-title", mapsIconHTML + tooltipContent);
 		// Refresh the tooltip otherwise it will keep showing the old info
 		if (this.#buttonJQ.is(":hover")) this.#buttonJQ.tooltip("show");
 		this.status = result;
