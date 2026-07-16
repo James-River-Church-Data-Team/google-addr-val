@@ -122,7 +122,6 @@ document.head.insertAdjacentHTML("beforeend", `
  * 		code: typeof Validator.Code.NOT_IMPL;
  * 		note: string;  // non-empty
  * 	}
- * 	| { code: typeof Validator.Code.NOT_FOUND }
  *  | {
  * 		code: typeof Validator.Code.CHECK_FAILED;
  * 		note: string;  // non-empty
