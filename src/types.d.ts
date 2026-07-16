@@ -24,6 +24,16 @@ export type ConfirmationLevel =
 	| "UNCONFIRMED_BUT_PLAUSIBLE"
 	| "UNCONFIRMED_AND_SUSPICIOUS";
 
+export type ComponentType =
+	| "street_number"
+	| "route"
+	| "subpremise"
+	| "locality"
+	| "administrative_area_level_1"
+	| "postal_code"
+	| "postal_code_suffix"
+	| "country";
+
 export type ComponentName = {
 	text: string;
 	languageCode?: string;
@@ -31,7 +41,7 @@ export type ComponentName = {
 
 export type AddressComponent = {
 	componentName: ComponentName;
-	componentType: string;
+	componentType: ComponentType;
 	confirmationLevel: ConfirmationLevel;
 	inferred?: boolean;
 	spellCorrected?: boolean;
