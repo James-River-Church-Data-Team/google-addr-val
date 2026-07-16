@@ -330,7 +330,7 @@ class Validator {
 		query.addressLine = toTitleCase(query.addressLine);
 
 		// TODO: Vestige from the USPS version; revisit.
-		query.addressLine = query.addressLine.replaceAll("#", "apartment ");
+		// query.addressLine = query.addressLine.replaceAll("#", "apartment ");
 
 		query.city = toTitleCase(query.city);
 		const patch = Validator.preflightPatches(address);
