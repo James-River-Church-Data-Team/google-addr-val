@@ -14,11 +14,19 @@ export const ENABLE_METRICS =
 		: false;
 
 const errors: Error[] = [];
-export const ALLOWED_IPS: string[] = (() => {
-	if (process.env.ALLOWED_IPS === undefined) return [];
-	let arr: unknown;
+
+function parseStringOrStringArrayEnvVar(name: string, required: boolean): string[] | null {
+	if (process.env[name] === undefined) {
+		if (required) {
+			errors.push(new Error(`Missing env var ${name}`));
+			return null;
+		} else {
+			return [];
+		}
+	}
+	let data: unknown;
 	try {
-		arr = JSON.parse(process.env.ALLOWED_IPS);
+		data = JSON.parse(process.env[name]);
 	} catch (err) {
 		if (err instanceof Error) {
 			errors.push(err);
@@ -31,32 +39,37 @@ export const ALLOWED_IPS: string[] = (() => {
 				),
 			);
 		}
-		return [];
+		return null;
 	}
-	if (!(arr instanceof Array)) {
+	if (
+		typeof data !== "object"
+		|| data === null
+	) {
 		errors.push(
-			new Error("Env var ALLOWED_IPS must be a JSON array of strings"),
+			new Error(`Env var ${name} must be a string or an array of strings`)
 		);
-		return [];
+		return null;
 	}
-	for (let i = 0; i < arr.length; i++) {
-		if (typeof arr[i] !== "string") {
+	const array = (data instanceof Array) ? data : [data];
+	for (const el of array) {
+		if (typeof el !== "string") {
 			errors.push(
 				new Error(
-					`Env var ALLOWED_IPS: entry at index ${i} is not a string`
-				),
+					`Env var ${name} must be a string or an array of strings`
+				)
 			);
+			return null;
 		}
 	}
-	return arr;
-})();
-
-if (process.env.GOOGLE_MAPS_KEY === undefined || process.env.GOOGLE_MAPS_KEY.length === 0) {
-	errors.push(new Error("Missing env var GOOGLE_MAPS_KEY"));
+	return array;
 }
 
-if (process.env.ALLOW_ORIGIN === undefined) {
-	errors.push(new Error("Missing env var ALLOW_ORIGIN"));
+export const ALLOWED_IPS = parseStringOrStringArrayEnvVar("ALLOWED_IPS", false)!;
+export const ALLOWED_ORIGINS = parseStringOrStringArrayEnvVar("ALLOWED_ORIGINS", true)!;
+
+export const GOOGLE_MAPS_KEY = process.env.GOOGLE_MAPS_KEY!;
+if (GOOGLE_MAPS_KEY === undefined) {
+	errors.push(new Error("Missing env var GOOGLE_MAPS_KEY"));
 }
 
 if (errors.length > 0) {
@@ -64,6 +77,3 @@ if (errors.length > 0) {
 	for (const err of errors) console.error(err);
 	throw up;
 }
-
-export const GOOGLE_MAPS_KEY = process.env.GOOGLE_MAPS_KEY!;
-export const ALLOW_ORIGIN = process.env.ALLOW_ORIGIN!;

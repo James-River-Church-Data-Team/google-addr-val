@@ -6,7 +6,7 @@ import { backOff } from "exponential-backoff";
 import LRUMap_module from "lru_map";
 import { retryPolicy } from "./common.js";
 import {
-	ALLOW_ORIGIN,
+	ALLOWED_ORIGINS,
 	ALLOWED_IPS,
 	CACHE_COUNT,
 	ENABLE_METRICS,
@@ -75,8 +75,13 @@ app.get(
 	},
 
 	// Set CORS headers
-	(_, res, next) => {
-		res.header("Access-Control-Allow-Origin", ALLOW_ORIGIN);
+	(req, res, next) => {
+		if (
+			req.headers.origin !== undefined
+			&& ALLOWED_ORIGINS.includes(req.headers.origin)
+		) {
+			res.header("Access-Control-Allow-Origin", req.headers.origin);
+		}
 		res.header("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
 		// I *believe* we just need the default allowlist
 		// res.header("Access-Control-Allow-Headers", "*");
@@ -148,7 +153,7 @@ app.get(
 		// And we're going to trust Google here to give us the data structure
 		// the documentation says they will
 		const mapsBodyFull = await mapsRes.json() as ValidateAddressResponse;
-		console.debug(mapsBodyFull);
+		// console.debug(mapsBodyFull);
 
 		// Pick only the parts of the (kind of big) response that the client is
 		// going to need
