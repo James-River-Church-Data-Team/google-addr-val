@@ -155,9 +155,7 @@ export type PostalAddress = {
 	addressLines: string[];
 };
 
-
 type OptionalExcept<T, K extends keyof T> = Partial<T> & Required<Pick<T, K>>;
-
 
 export type ValidateAddressRequest = {
 	address: OptionalExcept<PostalAddress, "addressLines">;
@@ -178,4 +176,16 @@ export type ValidateAddressResponse = {
 		uspsData: USPSData;
 	};
 	responseId: string;
+};
+
+export type ResToClient = Pick<
+	ValidateAddressResponse["result"],
+	"address" | "metadata" | "uspsData" | "verdict"
+>;
+export type AddressQuery = {
+	addressLine: string;
+	city: string;
+	state: string;
+	zip?: string;
+	country?: string;
 };

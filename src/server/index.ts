@@ -1,10 +1,15 @@
-import type { ValidateAddressResponse } from "../types.js";
+import type { Request } from "express";
+import {
+	AddressQuery,
+	ResToClient,
+	ValidateAddressResponse,
+} from "../types.js";
 
+import util from "node:util";
 import express from "express";
 import val from "express-validator";
 import { backOff } from "exponential-backoff";
 import LRUMap_module from "lru_map";
-import { retryPolicy } from "./common.js";
 import {
 	ALLOWED_ORIGINS,
 	ALLOWED_IPS,
@@ -12,16 +17,12 @@ import {
 	ENABLE_METRICS,
 	GOOGLE_MAPS_KEY,
 	PORT,
+	OVERRIDES,
 } from "./env.js";
 
 const { LRUMap } = LRUMap_module;
 
 const MINUTE = 60 * 1_000;
-
-export type ResToClient = Pick<
-	ValidateAddressResponse["result"],
-	"address" | "metadata" | "uspsData" | "verdict"
->;
 
 const app = express();
 const cache = new LRUMap<string, ResToClient>(CACHE_COUNT);
@@ -32,12 +33,18 @@ const apiURL =
 	"https://addressvalidation.googleapis.com/" +
 	`v1:validateAddress?key=${GOOGLE_MAPS_KEY}`;
 
-interface AddressQuery {
-	addressLine: string;
-	city: string;
-	state: string;
-	zip?: string;
-	country?: string;
+// Terrible thing
+export type ExpressRequest = Request<
+	Record<string, any> | undefined,
+	any,
+	any,
+	Record<string, any> | undefined
+>;
+
+export class ShouldRetry extends Error {}
+
+export function retryPolicy(req: ExpressRequest) {
+	return (err: unknown) => !req.closed && err instanceof ShouldRetry;
 }
 
 function cap(arr: Date[], now: Date): void {
@@ -77,8 +84,8 @@ app.get(
 	// Set CORS headers
 	(req, res, next) => {
 		if (
-			req.headers.origin !== undefined
-			&& ALLOWED_ORIGINS.includes(req.headers.origin)
+			req.headers.origin !== undefined &&
+			ALLOWED_ORIGINS.includes(req.headers.origin)
 		) {
 			res.header("Access-Control-Allow-Origin", req.headers.origin);
 		}
@@ -102,6 +109,16 @@ app.get(
 		next();
 	},
 
+	// Query-Response overrides for when Google Maps is wrong
+	(req, res, next) => {
+		for (const override of OVERRIDES) {
+			if (util.isDeepStrictEqual(req.query, override.query)) {
+				res.json(override.response);
+				return next();
+			}
+		}
+	},
+
 	async (req, res, next) => {
 		// Serialize query for our own purposes
 		const query = req.query as AddressQuery;
@@ -118,7 +135,7 @@ app.get(
 			console.debug(cachedResponse);
 			res.json(cachedResponse);
 			console.log(" ** ✔ Resent cached response");
-			return;
+			return next();
 		}
 		console.log(" ** Cache miss; requesting from Google Maps");
 
@@ -152,7 +169,7 @@ app.get(
 		// Parse the response from Google Maps.
 		// And we're going to trust Google here to give us the data structure
 		// the documentation says they will
-		const mapsBodyFull = await mapsRes.json() as ValidateAddressResponse;
+		const mapsBodyFull = (await mapsRes.json()) as ValidateAddressResponse;
 		// console.debug(mapsBodyFull);
 
 		// Pick only the parts of the (kind of big) response that the client is
@@ -192,7 +209,7 @@ app.get(
 		mapsHits.push(now);
 		cap(mapsHits, now);
 		next();
-	}
+	},
 );
 
 if (ENABLE_METRICS) {
