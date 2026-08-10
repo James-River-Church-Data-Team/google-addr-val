@@ -114,9 +114,10 @@ app.get(
 		for (const override of OVERRIDES) {
 			if (util.isDeepStrictEqual(req.query, override.query)) {
 				res.json(override.response);
-				return next();
+				return;  // override found and applied; end here
 			}
 		}
+		next();  // no override for this query; move on
 	},
 
 	async (req, res, next) => {
@@ -135,7 +136,7 @@ app.get(
 			console.debug(cachedResponse);
 			res.json(cachedResponse);
 			console.log(" ** ✔ Resent cached response");
-			return next();
+			return;  // no next()
 		}
 		console.log(" ** Cache miss; requesting from Google Maps");
 
@@ -203,8 +204,8 @@ app.get(
 		next();
 	},
 
+	// Log rate of requests to Google Maps
 	(_, __, next) => {
-		// Metrics logging
 		const now = new Date();
 		mapsHits.push(now);
 		cap(mapsHits, now);
