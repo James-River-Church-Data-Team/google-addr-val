@@ -2,3 +2,5 @@
 node_modules/
 dist/
 .vscode/
+overrides.json
+upload.bat

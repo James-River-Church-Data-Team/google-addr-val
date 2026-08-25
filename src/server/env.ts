@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import { AddressQuery, ResToClient } from "../types.js";
 
 export const PORT =
@@ -15,7 +16,7 @@ export const ENABLE_METRICS =
 		? Boolean(process.env.ENABLE_METRICS)
 		: false;
 
-const errors: Error[] = [];
+const errors: (Error | unknown)[] = [];
 
 function parseStringOrStringArrayEnvVar(
 	name: string,
@@ -33,17 +34,7 @@ function parseStringOrStringArrayEnvVar(
 	try {
 		data = JSON.parse(process.env[name]);
 	} catch (err) {
-		if (err instanceof Error) {
-			errors.push(err);
-		} else if (typeof err === "string") {
-			errors.push(new Error(err));
-		} else {
-			errors.push(
-				new Error(
-					"Env var ALLOWED_IPS: JSON.parse() catastrophic failure",
-				),
-			);
-		}
+		errors.push(err);
 		return null;
 	}
 	if (typeof data !== "object" || data === null) {
@@ -82,19 +73,25 @@ if (GOOGLE_MAPS_KEY === undefined) {
 	errors.push(new Error("Missing env var GOOGLE_MAPS_KEY"));
 }
 
-
 export type Override = {
-	query: AddressQuery,
-	response: ResToClient
-}
+	query: AddressQuery;
+	response: ResToClient;
+};
 
 export const OVERRIDES: Override[] = (() => {
+	let data;
 	try {
-		return process.env.OVERRIDES === undefined
-			? []
-			: JSON.parse(process.env.OVERRIDES);
+		data = fs.readFileSync("overrides.json", { encoding: "utf-8" });
 	} catch (err) {
-		errors.push(err as SyntaxError);
+		if (err instanceof Error && "code" in err && err.code === "ENOENT") {
+			return [];
+		}
+		return errors.push(err);
+	}
+	try {
+		return JSON.parse(data);
+	} catch (err) {
+		errors.push(err);
 	}
 })();
 
