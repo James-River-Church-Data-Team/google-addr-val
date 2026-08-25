@@ -73,28 +73,6 @@ if (GOOGLE_MAPS_KEY === undefined) {
 	errors.push(new Error("Missing env var GOOGLE_MAPS_KEY"));
 }
 
-export type Override = {
-	query: AddressQuery;
-	response: ResToClient;
-};
-
-export const OVERRIDES: Override[] = (() => {
-	let data;
-	try {
-		data = fs.readFileSync("overrides.json", { encoding: "utf-8" });
-	} catch (err) {
-		if (err instanceof Error && "code" in err && err.code === "ENOENT") {
-			return [];
-		}
-		return errors.push(err);
-	}
-	try {
-		return JSON.parse(data);
-	} catch (err) {
-		errors.push(err);
-	}
-})();
-
 if (errors.length > 0) {
 	const up = new AggregateError(errors);
 	for (const err of errors) console.error(err);

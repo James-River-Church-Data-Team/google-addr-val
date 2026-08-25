@@ -17,8 +17,9 @@ import {
 	ENABLE_METRICS,
 	GOOGLE_MAPS_KEY,
 	PORT,
-	OVERRIDES,
 } from "./env.js";
+// @ts-expect-error what if i dont WANT to create a declaration file and its fine
+import { OVERRIDES } from "../../overrides.js";
 
 const { LRUMap } = LRUMap_module;
 
@@ -114,6 +115,9 @@ app.get(
 		for (const override of OVERRIDES) {
 			if (util.isDeepStrictEqual(req.query, override.query, { skipPrototype: true })) {
 				res.json(override.response);
+				console.log(" ** Override hit:");
+				console.debug(override.response);
+				console.log(" ** ✔ Sent overridden response");
 				return;  // override found and applied; end here
 			}
 		}
@@ -132,9 +136,9 @@ app.get(
 		// Short-circuit from cache
 		const cachedResponse = cache.get(queryString);
 		if (cachedResponse !== undefined) {
+			res.json(cachedResponse);
 			console.log(" ** Cache hit:");
 			console.debug(cachedResponse);
-			res.json(cachedResponse);
 			console.log(" ** ✔ Resent cached response");
 			return;  // no next()
 		}
