@@ -17,8 +17,9 @@ import {
 	ENABLE_METRICS,
 	GOOGLE_MAPS_KEY,
 	PORT,
-	OVERRIDES,
 } from "./env.js";
+// @ts-expect-error what if i dont WANT to create a declaration file and its fine
+import { OVERRIDES } from "../../overrides.js";
 
 const { LRUMap } = LRUMap_module;
 
