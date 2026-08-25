@@ -112,7 +112,7 @@ app.get(
 	// Query-Response overrides for when Google Maps is wrong
 	(req, res, next) => {
 		for (const override of OVERRIDES) {
-			if (util.isDeepStrictEqual(req.query, override.query)) {
+			if (util.isDeepStrictEqual(req.query, override.query, { skipPrototype: true })) {
 				res.json(override.response);
 				return;  // override found and applied; end here
 			}
