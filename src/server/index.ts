@@ -114,6 +114,9 @@ app.get(
 		for (const override of OVERRIDES) {
 			if (util.isDeepStrictEqual(req.query, override.query)) {
 				res.json(override.response);
+				console.log(" ** Override hit:");
+				console.debug(override.response);
+				console.log(" ** ✔ Sent overridden response");
 				return;  // override found and applied; end here
 			}
 		}
@@ -132,9 +135,9 @@ app.get(
 		// Short-circuit from cache
 		const cachedResponse = cache.get(queryString);
 		if (cachedResponse !== undefined) {
+			res.json(cachedResponse);
 			console.log(" ** Cache hit:");
 			console.debug(cachedResponse);
-			res.json(cachedResponse);
 			console.log(" ** ✔ Resent cached response");
 			return;  // no next()
 		}
@@ -218,6 +221,10 @@ if (ENABLE_METRICS) {
 		cap(mapsHits, new Date());
 		console.log(`Google Maps requests per hour: ${mapsHits.length}`);
 	}, MINUTE * 15);
+}
+
+if (OVERRIDES.length > 0) {
+	console.log(`Overrides file found: ${OVERRIDES.length} entries`);
 }
 
 app.listen(PORT, "0.0.0.0", () => console.log(`Listening on port ${PORT}`));

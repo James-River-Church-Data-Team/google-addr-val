@@ -1,4 +1,4 @@
-import { AddressQuery, ResToClient } from "../types.js";
+import { Override } from "../types.js";
 
 export const PORT =
 	process.env.PORT !== undefined ? parseInt(process.env.PORT) : 10_000;
@@ -15,7 +15,7 @@ export const ENABLE_METRICS =
 		? Boolean(process.env.ENABLE_METRICS)
 		: false;
 
-const errors: Error[] = [];
+const errors: (Error | unknown)[] = [];
 
 function parseStringOrStringArrayEnvVar(
 	name: string,
@@ -33,17 +33,7 @@ function parseStringOrStringArrayEnvVar(
 	try {
 		data = JSON.parse(process.env[name]);
 	} catch (err) {
-		if (err instanceof Error) {
-			errors.push(err);
-		} else if (typeof err === "string") {
-			errors.push(new Error(err));
-		} else {
-			errors.push(
-				new Error(
-					"Env var ALLOWED_IPS: JSON.parse() catastrophic failure",
-				),
-			);
-		}
+		errors.push(err);
 		return null;
 	}
 	if (typeof data !== "object" || data === null) {
@@ -82,19 +72,21 @@ if (GOOGLE_MAPS_KEY === undefined) {
 	errors.push(new Error("Missing env var GOOGLE_MAPS_KEY"));
 }
 
-
-export type Override = {
-	query: AddressQuery,
-	response: ResToClient
-}
-
-export const OVERRIDES: Override[] = (() => {
+export const OVERRIDES: Override[] = await (async () => {
 	try {
-		return process.env.OVERRIDES === undefined
-			? []
-			: JSON.parse(process.env.OVERRIDES);
+		// @ts-expect-error what if i dont WANT to create a declaration file and its fine
+		const { OVERRIDES } = await import("../../overrides.js");
+		return OVERRIDES;
 	} catch (err) {
-		errors.push(err as SyntaxError);
+		if (
+			err instanceof Error &&
+			"code" in err &&
+			err.code === "ERR_MODULE_NOT_FOUND"
+		) {
+			return [];
+		} else {
+			return errors.push(err);
+		}
 	}
 })();
 

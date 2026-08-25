@@ -55,6 +55,7 @@ export type Verdict = {
 	geocodeGranularity: Granularity;
 	addressComplete?: boolean;
 	hasInferredComponents?: boolean;
+	hasUnconfirmedComponents?: boolean;
 	possibleNextAction: PossibleNextAction;
 };
 
@@ -79,7 +80,7 @@ export type USPSAddress = {
 	city: string;
 	state: string;
 	zipCode: string;
-	zipCodeExtension: string;
+	zipCodeExtension?: string;
 };
 
 export type EvilBool = "Y" | "N";
@@ -89,36 +90,36 @@ export type NoStatReasonCode = 1 | 2 | 3 | 4 | 5 | 6;
 
 export type USPSData = {
 	standardizedAddress: USPSAddress;
-	deliveryPointCode: string;
-	deliveryPointCheckDigit: string;
-	dpvConfirmation: string;
-	dpvFootnote: string;
-	dpvCmra: string;
-	dpvVacant: string;
-	dpvNoStat: string;
-	carrierRoute: CarrierRoute;
-	carrierRouteIndicator: string;
-	postOfficeCity: string;
-	postOfficeState: string;
-	fipsCountyCode: string;
-	county: string;
-	elotNumber: string;
-	elotFlag: string;
-	addressRecordType: string;
+	errorMessage?: string;
+	elotFlag?: string;
+	addressRecordType?: string;
 	dpvNoStatReasonCode?: NoStatReasonCode;
-	dpvDrop: EvilBool;
-	dpvThrowback: EvilBool;
-	dpvNonDeliveryDays: EvilBool;
-	dpvNoSecureLocation: EvilBool;
-	dpvPbsa: EvilBool;
-	dpvDoorNotAccessible: EvilBool;
-	dpvEnhancedDeliveryCode: EnhancedDeliveryCode;
+	dpvDrop?: EvilBool;
+	dpvThrowback?: EvilBool;
+	dpvNonDeliveryDays?: EvilBool;
+	dpvNoSecureLocation?: EvilBool;
+	dpvPbsa?: EvilBool;
+	dpvDoorNotAccessible?: EvilBool;
+	dpvEnhancedDeliveryCode?: EnhancedDeliveryCode;
+	deliveryPointCode?: string;
+	deliveryPointCheckDigit?: string;
+	dpvFootnote?: string;
+	dpvCmra?: string;
+	carrierRoute?: CarrierRoute;
+	carrierRouteIndicator?: string;
+	dpvConfirmation?: string;
+	dpvNoStat?: string;
+	fipsCountyCode?: string;
+	county?: string;
+	elotNumber?: string;
+	postOfficeCity?: string;
+	postOfficeState?: string;
+	dpvVacant?: string;
 	dpvNonDeliveryDaysValues?: number;
 	pmbDesignator?: string;
 	pmbNumber?: string;
 	cassProcessed?: boolean;
 	defaultAddress?: string;
-	errorMessage?: string;
 };
 
 export type Geocode = {
@@ -148,11 +149,12 @@ export type Geocode = {
 export type PostalAddress = {
 	regionCode: string;
 	postalCode: string;
-	sortingCode: string;
 	administrativeArea: string;
 	locality: string;
-	sublocality: string;
 	addressLines: string[];
+	languageCode: string;
+	sortingCode?: string;
+	sublocality?: string;
 };
 
 type OptionalExcept<T, K extends keyof T> = Partial<T> & Required<Pick<T, K>>;
@@ -188,4 +190,9 @@ export type AddressQuery = {
 	state: string;
 	zip?: string;
 	country?: string;
+};
+
+export type Override = {
+	query: AddressQuery;
+	response: ResToClient;
 };
