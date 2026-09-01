@@ -84,7 +84,6 @@ export type USPSAddress = {
 };
 
 export type EvilBool = "Y" | "N";
-export type CarrierRoute = "C" | "R" | "H" | "B" | "G";
 export type EnhancedDeliveryCode = EvilBool | "S" | "D" | "R";
 export type NoStatReasonCode = 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -105,7 +104,7 @@ export type USPSData = {
 	deliveryPointCheckDigit?: string;
 	dpvFootnote?: string;
 	dpvCmra?: string;
-	carrierRoute?: CarrierRoute;
+	carrierRoute?: string;
 	carrierRouteIndicator?: string;
 	dpvConfirmation?: string;
 	dpvNoStat?: string;
