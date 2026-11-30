@@ -72,6 +72,11 @@ if (GOOGLE_MAPS_KEY === undefined) {
 	errors.push(new Error("Missing env var GOOGLE_MAPS_KEY"));
 }
 
+export const CACHE_DIR = process.env.CACHE_DIR!;
+if (CACHE_DIR === undefined) {
+	errors.push(new Error("Missing env var CACHE_PATH"));
+}
+
 export const OVERRIDES: Override[] = await (async () => {
 	try {
 		// @ts-expect-error what if i dont WANT to create a declaration file and its fine

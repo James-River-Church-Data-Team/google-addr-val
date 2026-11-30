@@ -9,7 +9,7 @@ import util from "node:util";
 import express from "express";
 import val from "express-validator";
 import { backOff } from "exponential-backoff";
-import LRUMap_module from "lru_map";
+import cacache from "cacache";
 import {
 	ALLOWED_ORIGINS,
 	ALLOWED_IPS,
@@ -17,16 +17,14 @@ import {
 	ENABLE_METRICS,
 	GOOGLE_MAPS_KEY,
 	PORT,
+	CACHE_DIR,
 } from "./env.js";
 // @ts-expect-error what if i dont WANT to create a declaration file and its fine
 import { OVERRIDES } from "../../overrides.js";
 
-const { LRUMap } = LRUMap_module;
-
 const MINUTE = 60 * 1_000;
 
 const app = express();
-const cache = new LRUMap<string, ResToClient>(CACHE_COUNT);
 
 const mapsHits: Date[] = [];
 
@@ -37,7 +35,7 @@ const apiURL =
 // Terrible thing
 export type ExpressRequest = Request<
 	Record<string, any> | undefined,
-	any,
+	ResToClient,
 	any,
 	Record<string, any> | undefined
 >;
@@ -58,6 +56,9 @@ function cap(arr: Date[], now: Date): void {
 app.get(
 	"/",
 	// Firewall
+	// Doing it this way cheapens how much infrastructure we need on a platform
+	// like render, but really the box should handle this and not the individual
+	// programs. If we move to a VPS or we self-host, just configure ufw
 	(req, _, next) => {
 		console.log(`Request from ${req.socket.remoteAddress}`);
 		if (
@@ -113,15 +114,19 @@ app.get(
 	// Query-Response overrides for when Google Maps is wrong
 	(req, res, next) => {
 		for (const override of OVERRIDES) {
-			if (util.isDeepStrictEqual(req.query, override.query, { skipPrototype: true })) {
+			if (
+				util.isDeepStrictEqual(req.query, override.query, {
+					skipPrototype: true,
+				})
+			) {
 				res.json(override.response);
 				console.log(" ** Override hit:");
 				console.debug(override.response);
 				console.log(" ** ✔ Sent overridden response");
-				return;  // override found and applied; end here
+				return; // override found and applied; end here
 			}
 		}
-		next();  // no override for this query; move on
+		next(); // no override for this query; move on
 	},
 
 	async (req, res, next) => {
@@ -134,15 +139,28 @@ app.get(
 		});
 
 		// Short-circuit from cache
-		const cachedResponse = cache.get(queryString);
-		if (cachedResponse !== undefined) {
+		try {
+			const cachedResponse = JSON.parse(
+				(await cacache.get(CACHE_DIR, queryString)).data.toString(),
+			);
 			res.json(cachedResponse);
 			console.log(" ** Cache hit:");
 			console.debug(cachedResponse);
 			console.log(" ** ✔ Resent cached response");
-			return;  // no next()
+			return; // no next()
+		} catch (err) {
+			if (
+				err instanceof SyntaxError ||
+				(typeof err === "object" &&
+					err !== null &&
+					"code" in err &&
+					err.code === "ENOENT")
+			) {
+				console.log(" ** Cache miss; requesting from Google Maps");
+			} else {
+				throw err;
+			}
 		}
-		console.log(" ** Cache miss; requesting from Google Maps");
 
 		// Forward the request to Google Maps
 		const mapsRes = await backOff(
@@ -199,7 +217,7 @@ app.get(
 			// two hours
 			mapsRes.status === 400
 		) {
-			cache.set(queryString, mapsBody);
+			cacache.put(CACHE_DIR, queryString, JSON.stringify(mapsBody));
 			console.log(" ** Stored to cache");
 		} else {
 			console.log(" ** Response was not 2xx or 400; not caching");
@@ -208,7 +226,7 @@ app.get(
 		next();
 	},
 
-	// Log rate of requests to Google Maps
+	// Log rate of Google Maps requests
 	(_, __, next) => {
 		const now = new Date();
 		mapsHits.push(now);
@@ -221,7 +239,7 @@ if (ENABLE_METRICS) {
 	setInterval(() => {
 		cap(mapsHits, new Date());
 		console.log(`Google Maps requests per hour: ${mapsHits.length}`);
-	}, MINUTE * 15);
+	}, 15 * MINUTE);
 }
 
 if (OVERRIDES.length > 0) {
