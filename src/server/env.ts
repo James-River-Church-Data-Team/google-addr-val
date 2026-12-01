@@ -1,5 +1,3 @@
-import { Override } from "../types.js";
-
 export const PORT =
 	process.env.PORT !== undefined ? parseInt(process.env.PORT) : 10_000;
 
@@ -76,24 +74,6 @@ export const CACHE_DIR = process.env.CACHE_DIR!;
 if (CACHE_DIR === undefined) {
 	errors.push(new Error("Missing env var CACHE_PATH"));
 }
-
-export const OVERRIDES: Override[] = await (async () => {
-	try {
-		// @ts-expect-error what if i dont WANT to create a declaration file and its fine
-		const { OVERRIDES } = await import("../../overrides.js");
-		return OVERRIDES;
-	} catch (err) {
-		if (
-			err instanceof Error &&
-			"code" in err &&
-			err.code === "ERR_MODULE_NOT_FOUND"
-		) {
-			return [];
-		} else {
-			return errors.push(err);
-		}
-	}
-})();
 
 if (errors.length > 0) {
 	const up = new AggregateError(errors);

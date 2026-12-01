@@ -1,5 +1,5 @@
 import type { Request } from "express";
-import {
+import type {
 	AddressQuery,
 	ResToClient,
 	ValidateAddressResponse,
@@ -8,7 +8,7 @@ import {
 import util from "node:util";
 import express from "express";
 import val from "express-validator";
-import { backOff } from "exponential-backoff";
+import * as ebo from "exponential-backoff";
 import cacache from "cacache";
 import {
 	ALLOWED_ORIGINS,
@@ -27,22 +27,22 @@ const MINUTE = 60 * 1_000;
 const app = express();
 
 const mapsHits: Date[] = [];
+const inFlightRequests = new Map<string, Promise<Response>>();
 
 const apiURL =
 	"https://addressvalidation.googleapis.com/" +
 	`v1:validateAddress?key=${GOOGLE_MAPS_KEY}`;
 
-// Terrible thing
-export type ExpressRequest = Request<
-	Record<string, any> | undefined,
+export type IncomingRequest = Request<
+	unknown,
 	ResToClient,
-	any,
-	Record<string, any> | undefined
+	AddressQuery,
+	unknown
 >;
 
 export class ShouldRetry extends Error {}
 
-export function retryPolicy(req: ExpressRequest) {
+export function retryPolicy(req: IncomingRequest) {
 	return (err: unknown) => !req.closed && err instanceof ShouldRetry;
 }
 
@@ -51,6 +51,31 @@ function cap(arr: Date[], now: Date): void {
 	while (arr.length > 0 && now.getTime() - arr[0].getTime() > MINUTE * 60) {
 		arr.shift();
 	}
+}
+
+// Promise Coalescing:
+// Let concurrent handler instances share the same call to the Maps API
+// https://share.google/aimode/5ZLmBB9mlL2XJwITY
+// Call the action if it isn't in the record, store its Promise in the record
+// If the same query is already in the record, skip running the action again
+// and return the Promise from the first time.
+// Result: there will only ever be one instance of the action for a given key
+// in flight at once. Requests deduplicated
+async function coalesce(
+	cacheKey: string,
+	action: () => Promise<Response>,
+): Promise<Response> {
+	const existingPromise = inFlightRequests.get(cacheKey);
+	if (existingPromise !== undefined) return existingPromise;
+	const wrappedPromise = (async () => {
+		try {
+			return await action();
+		} finally {
+			inFlightRequests.delete(cacheKey);
+		}
+	})();
+	inFlightRequests.set(cacheKey, wrappedPromise);
+	return wrappedPromise;
 }
 
 app.get(
@@ -131,7 +156,7 @@ app.get(
 
 	async (req, res, next) => {
 		// Serialize query for our own purposes
-		const query = req.query as AddressQuery;
+		const query = req.query as AddressQuery; // fine because it's validated
 		const queryString = JSON.stringify({
 			streetAddress: query.addressLine,
 			city: query.city,
@@ -162,31 +187,38 @@ app.get(
 			}
 		}
 
-		// Forward the request to Google Maps
-		const mapsRes = await backOff(
-			async () => {
-				const addressLines = [
-					query.addressLine,
-					query.city,
-					query.state,
-				];
-				if (query.zip !== undefined) addressLines.push(query.zip);
-				const response = await fetch(apiURL, {
-					method: "POST",
-					body: JSON.stringify({
-						address: {
-							regionCode: query.country ?? "US",
-							addressLines: addressLines,
-						},
-					}),
-				});
-				if (response.status === 401) {
-					// Unauthorized
-					throw new Error(" ** Google Maps: Received Unauthorized");
-				}
-				return response;
-			},
-			{ retry: retryPolicy(req) },
+		// Forward the request to Google Maps.
+		// - Promise-Coalesced for efficiency on the Maps API
+		// - Wrapped in a retry policy for stability
+		const mapsRes = await coalesce(queryString, () =>
+			ebo.backOff(
+				async () => {
+					const addressLines = [
+						query.addressLine,
+						query.city,
+						query.state,
+					];
+					if (query.zip !== undefined) addressLines.push(query.zip);
+					const response = await fetch(apiURL, {
+						method: "POST",
+						body: JSON.stringify({
+							address: {
+								regionCode: query.country ?? "US",
+								addressLines: addressLines,
+							},
+						}),
+					});
+					if (response.status === 401) {
+						// Unauthorized
+						throw new Error(
+							" ** Google Maps: Received Unauthorized. " +
+								"Token still valid?",
+						);
+					}
+					return response;
+				},
+				{ retry: retryPolicy(req) },
+			),
 		);
 
 		// Parse the response from Google Maps.
