@@ -9,15 +9,16 @@ import util from "node:util";
 import express from "express";
 import val from "express-validator";
 import * as ebo from "exponential-backoff";
-import cacache from "cacache";
+import { SqliteCache } from "cache-sqlite-lru-ttl";
 import {
 	ALLOWED_ORIGINS,
 	ALLOWED_IPS,
 	CACHE_COUNT,
+	CACHE_PATH,
+	CACHE_TTL,
 	ENABLE_METRICS,
 	GOOGLE_MAPS_KEY,
 	PORT,
-	CACHE_DIR,
 } from "./env.js";
 // @ts-expect-error what if i dont WANT to create a declaration file and its fine
 import { OVERRIDES } from "../../overrides.js";
@@ -28,6 +29,12 @@ const app = express();
 
 const mapsHits: Date[] = [];
 const inFlightRequests = new Map<string, Promise<Response>>();
+const cache = new SqliteCache({
+	database: CACHE_PATH,
+	maxItems: CACHE_COUNT,
+	defaultTtlMs: CACHE_TTL,
+	compress: true,
+});
 
 const apiURL =
 	"https://addressvalidation.googleapis.com/" +
@@ -48,7 +55,7 @@ export function retryPolicy(req: IncomingRequest) {
 
 function cap(arr: Date[], now: Date): void {
 	// Remove hits older than one hour
-	while (arr.length > 0 && now.getTime() - arr[0].getTime() > MINUTE * 60) {
+	while (arr.length > 0 && now.getTime() - arr[0].getTime() > 60 * MINUTE) {
 		arr.shift();
 	}
 }
@@ -164,28 +171,15 @@ app.get(
 		});
 
 		// Short-circuit from cache
-		try {
-			const cachedResponse = JSON.parse(
-				(await cacache.get(CACHE_DIR, queryString)).data.toString(),
-			);
+		const cachedResponse = await cache.get(queryString);
+		if (cachedResponse !== undefined) {
 			res.json(cachedResponse);
 			console.log(" ** Cache hit:");
 			console.debug(cachedResponse);
 			console.log(" ** ✔ Resent cached response");
 			return; // no next()
-		} catch (err) {
-			if (
-				err instanceof SyntaxError ||
-				(typeof err === "object" &&
-					err !== null &&
-					"code" in err &&
-					err.code === "ENOENT")
-			) {
-				console.log(" ** Cache miss; requesting from Google Maps");
-			} else {
-				throw err;
-			}
 		}
+		console.log(" ** Cache miss; requesting from Google Maps");
 
 		// Forward the request to Google Maps.
 		// - Promise-Coalesced for efficiency on the Maps API
@@ -249,7 +243,7 @@ app.get(
 			// two hours
 			mapsRes.status === 400
 		) {
-			cacache.put(CACHE_DIR, queryString, JSON.stringify(mapsBody));
+			cache.set(queryString, mapsBody);
 			console.log(" ** Stored to cache");
 		} else {
 			console.log(" ** Response was not 2xx or 400; not caching");
@@ -278,4 +272,10 @@ if (OVERRIDES.length > 0) {
 	console.log(`Overrides file found: ${OVERRIDES.length} entries`);
 }
 
+async function onExit() {
+	await cache.close();
+	process.exit(0);
+}
+process.on("SIGINT", onExit);
+process.on("SIGTERM", onExit);
 app.listen(PORT, "0.0.0.0", () => console.log(`Listening on port ${PORT}`));

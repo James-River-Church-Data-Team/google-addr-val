@@ -1,12 +1,17 @@
 export const PORT =
 	process.env.PORT !== undefined ? parseInt(process.env.PORT) : 10_000;
 
+export const CACHE_PATH = process.env.CACHE_PATH ?? "cache.db";
 const avgResSize = 4_000; // 4KB
 const cacheSize = 50_000_000; // 50MB
 export const CACHE_COUNT =
 	process.env.CACHE_COUNT !== undefined
 		? parseInt(process.env.CACHE_COUNT)
 		: Math.round(cacheSize / avgResSize);
+export const CACHE_TTL =
+	process.env.CACHE_TTL !== undefined
+		? parseInt(process.env.CACHE_TTL)
+		: 2_629_746_000; // 1 month
 
 export const ENABLE_METRICS =
 	process.env.ENABLE_METRICS !== undefined
@@ -68,11 +73,6 @@ export const ALLOWED_ORIGINS = parseStringOrStringArrayEnvVar(
 export const GOOGLE_MAPS_KEY = process.env.GOOGLE_MAPS_KEY!;
 if (GOOGLE_MAPS_KEY === undefined) {
 	errors.push(new Error("Missing env var GOOGLE_MAPS_KEY"));
-}
-
-export const CACHE_DIR = process.env.CACHE_DIR!;
-if (CACHE_DIR === undefined) {
-	errors.push(new Error("Missing env var CACHE_PATH"));
 }
 
 if (errors.length > 0) {
