@@ -10,6 +10,8 @@ import express from "express";
 import val from "express-validator";
 import * as ebo from "exponential-backoff";
 import { SqliteCache } from "cache-sqlite-lru-ttl";
+import cors from "cors";
+
 import {
 	ALLOWED_ORIGINS,
 	ALLOWED_IPS,
@@ -63,7 +65,7 @@ function cap(arr: Date[], now: Date): void {
 // Promise Coalescing:
 // Let concurrent handler instances share the same call to the Maps API
 // https://share.google/aimode/5ZLmBB9mlL2XJwITY
-// Call the action if it isn't in the record, store its Promise in the record
+// Call the action if it isn't in the record, store its Promise in the record.
 // If the same query is already in the record, skip running the action again
 // and return the Promise from the first time.
 // Result: there will only ever be one instance of the action for a given key
@@ -85,13 +87,12 @@ async function coalesce(
 	return wrappedPromise;
 }
 
-app.get(
-	"/",
+app.use(
 	// Firewall
 	// Doing it this way cheapens how much infrastructure we need on a platform
 	// like render, but really the box should handle this and not the individual
 	// programs. If we move to a VPS or we self-host, just configure ufw
-	(req, _, next) => {
+	(req, res, next) => {
 		console.log(`Request from ${req.socket.remoteAddress}`);
 		if (
 			req.socket.remoteAddress === undefined ||
@@ -99,11 +100,21 @@ app.get(
 				!ALLOWED_IPS.includes(req.socket.remoteAddress))
 		) {
 			console.log(" ** Rejected");
+			res.destroy();
 			return;
 		}
 		next();
 	},
 
+	// Set CORS headers
+	cors({
+		origin: ALLOWED_ORIGINS,
+		methods: "GET,OPTIONS"
+	}),
+);
+
+app.get(
+	"/",
 	// Logging that needs to be done even on invalid queries
 	(req, _, next) => {
 		if (req.query === undefined || Object.keys(req.query).length > 0) {
@@ -112,20 +123,6 @@ app.get(
 		} else {
 			console.log(" ** Query: [empty]");
 		}
-		next();
-	},
-
-	// Set CORS headers
-	(req, res, next) => {
-		if (
-			req.headers.origin !== undefined &&
-			ALLOWED_ORIGINS.includes(req.headers.origin)
-		) {
-			res.header("Access-Control-Allow-Origin", req.headers.origin);
-		}
-		res.header("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-		// I *believe* we just need the default allowlist
-		// res.header("Access-Control-Allow-Headers", "*");
 		next();
 	},
 
