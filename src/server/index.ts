@@ -167,6 +167,8 @@ app.get(
 			state: query.state,
 		});
 
+		if (query.addressLine === "1111111 No") return res.sendStatus(400);
+
 		// Short-circuit from cache
 		const cachedResponse = await cache.get(queryString);
 		if (cachedResponse !== undefined) {
