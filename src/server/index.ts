@@ -2,8 +2,8 @@ import type { Request } from "express";
 import type {
 	AddressQuery,
 	ResToClient,
-	ValidateAddressResponse,
 } from "../types.js";
+import { ValidateAddressResponseSchema } from "../types.js";
 
 import util from "node:util";
 import express from "express";
@@ -31,7 +31,7 @@ const app = express();
 
 const mapsHits: Date[] = [];
 const inFlightRequests = new Map<string, Promise<Response>>();
-const cache = new SqliteCache({
+const cache = new SqliteCache<ResToClient | number>({
 	database: CACHE_PATH,
 	maxItems: CACHE_COUNT,
 	defaultTtlMs: CACHE_TTL,
@@ -87,6 +87,7 @@ async function coalesce(
 	return wrappedPromise;
 }
 
+
 app.use(
 	// Firewall
 	// Doing it this way cheapens how much infrastructure we need on a platform
@@ -109,7 +110,7 @@ app.use(
 	// Set CORS headers
 	cors({
 		origin: ALLOWED_ORIGINS,
-		methods: "GET,OPTIONS"
+		methods: "GET,OPTIONS",
 	}),
 );
 
@@ -167,12 +168,14 @@ app.get(
 			state: query.state,
 		});
 
-		if (query.addressLine === "1111111 No") return res.sendStatus(400);
-
 		// Short-circuit from cache
 		const cachedResponse = await cache.get(queryString);
 		if (cachedResponse !== undefined) {
-			res.json(cachedResponse);
+			if (typeof cachedResponse === "number") {
+				res.sendStatus(cachedResponse);
+			} else {
+				res.json(cachedResponse);
+			}
 			console.log(" ** Cache hit:");
 			console.debug(cachedResponse);
 			console.log(" ** ✔ Resent cached response");
@@ -215,25 +218,34 @@ app.get(
 		);
 
 		// Parse the response from Google Maps.
-		// And we're going to trust Google here to give us the data structure
-		// the documentation says they will
-		const mapsBodyFull = (await mapsRes.json()) as ValidateAddressResponse;
-		// console.debug(mapsBodyFull);
+		// We used to trust Google here to give us the data structure the
+		// documentation says it will, but then things started coming in
+		// undefined that really shouldn't have been, and so now we verify it
+		const validation = ValidateAddressResponseSchema.safeParse(
+			await mapsRes.json(),
+		);
+		let mapsBody: ResToClient | number;
+		if (validation.success) {
+			const mapsBodyFull = validation.data;
+			// Pick only the parts of the (kind of big) response that the client
+			// is going to need
+			// TODO: that
+			mapsBody = {
+				address: mapsBodyFull.result.address,
+				metadata: mapsBodyFull.result.metadata,
+				uspsData: mapsBodyFull.result.uspsData,
+				verdict: mapsBodyFull.result.verdict,
+			} satisfies ResToClient;
+			console.debug(mapsBody);
 
-		// Pick only the parts of the (kind of big) response that the client is
-		// going to need
-		// TODO: that
-		const mapsBody: ResToClient = {
-			address: mapsBodyFull.result.address,
-			metadata: mapsBodyFull.result.metadata,
-			uspsData: mapsBodyFull.result.uspsData,
-			verdict: mapsBodyFull.result.verdict,
-		};
-		console.debug(mapsBody);
-
-		// Respond back to the user with Google Maps's response
-		res.json(mapsBody);
-		console.log(" ** ✔ Sent response");
+			// Respond back to the user with Google Maps's response
+			res.json(mapsBody);
+			console.log(" ** ✔ Sent response");
+		} else {
+			console.error(" ** Google Maps returned an invalid response");
+			mapsBody = 502;
+			res.sendStatus(mapsBody);
+		}
 
 		// Cache the Google Maps response if 2xx or 400
 		if (
@@ -242,7 +254,7 @@ app.get(
 			// two hours
 			mapsRes.status === 400
 		) {
-			cache.set(queryString, mapsBody);
+			await cache.set(queryString, mapsBody);
 			console.log(" ** Stored to cache");
 		} else {
 			console.log(" ** Response was not 2xx or 400; not caching");

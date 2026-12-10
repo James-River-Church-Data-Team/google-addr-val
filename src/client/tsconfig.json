@@ -4,10 +4,13 @@
 		"composite": true,
 		"module": "ESNext",
 		"moduleResolution": "Bundler",
-		"target": "ESNext",
+		"types": [
+			"jquery",
+			"jqueryui",
+		]
 	},
 	"include": [
-		"../*.d.ts",
+		"../*.ts",
 		"*.js",
 	],
 }
