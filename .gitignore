@@ -5,3 +5,6 @@ dist/
 overrides.json
 overrides.js
 upload.bat
+*.db
+*.db-shm
+*.db-wal
